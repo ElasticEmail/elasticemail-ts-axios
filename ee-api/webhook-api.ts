@@ -18,7 +18,7 @@ import type { AxiosPromise, AxiosInstance, RawAxiosRequestConfig } from 'axios';
 import globalAxios from 'axios';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
@@ -29,7 +29,6 @@ import type { WebhookCreatePayload } from '../ee-api-models';
 import type { WebhookUpdatePayload } from '../ee-api-models';
 /**
  * WebhookApi - axios parameter creator
- * @export
  */
 export const WebhookApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -44,7 +43,7 @@ export const WebhookApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'publicid' is not null or undefined
             assertParamExists('webhookByPublicidDelete', 'publicid', publicid)
             const localVarPath = `/webhook/{publicid}`
-                .replace(`{${"publicid"}}`, encodeURIComponent(String(publicid)));
+                .replace('{publicid}', encodeURIComponent(String(publicid)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -60,7 +59,6 @@ export const WebhookApiAxiosParamCreator = function (configuration?: Configurati
             await setApiKeyToObject(localVarHeaderParameter, "X-ElasticEmail-ApiKey", configuration)
 
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -81,7 +79,7 @@ export const WebhookApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'publicid' is not null or undefined
             assertParamExists('webhookByPublicidGet', 'publicid', publicid)
             const localVarPath = `/webhook/{publicid}`
-                .replace(`{${"publicid"}}`, encodeURIComponent(String(publicid)));
+                .replace('{publicid}', encodeURIComponent(String(publicid)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -96,8 +94,8 @@ export const WebhookApiAxiosParamCreator = function (configuration?: Configurati
             // authentication apikey required
             await setApiKeyToObject(localVarHeaderParameter, "X-ElasticEmail-ApiKey", configuration)
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -121,7 +119,7 @@ export const WebhookApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'webhookUpdatePayload' is not null or undefined
             assertParamExists('webhookByPublicidPut', 'webhookUpdatePayload', webhookUpdatePayload)
             const localVarPath = `/webhook/{publicid}`
-                .replace(`{${"publicid"}}`, encodeURIComponent(String(publicid)));
+                .replace('{publicid}', encodeURIComponent(String(publicid)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -136,9 +134,8 @@ export const WebhookApiAxiosParamCreator = function (configuration?: Configurati
             // authentication apikey required
             await setApiKeyToObject(localVarHeaderParameter, "X-ElasticEmail-ApiKey", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -161,7 +158,7 @@ export const WebhookApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'publicid' is not null or undefined
             assertParamExists('webhookByPublicidSecretRotatePost', 'publicid', publicid)
             const localVarPath = `/webhook/{publicid}/secret/rotate`
-                .replace(`{${"publicid"}}`, encodeURIComponent(String(publicid)));
+                .replace('{publicid}', encodeURIComponent(String(publicid)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -176,8 +173,8 @@ export const WebhookApiAxiosParamCreator = function (configuration?: Configurati
             // authentication apikey required
             await setApiKeyToObject(localVarHeaderParameter, "X-ElasticEmail-ApiKey", configuration)
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -219,8 +216,8 @@ export const WebhookApiAxiosParamCreator = function (configuration?: Configurati
                 localVarQueryParameter['offset'] = offset;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -255,9 +252,8 @@ export const WebhookApiAxiosParamCreator = function (configuration?: Configurati
             // authentication apikey required
             await setApiKeyToObject(localVarHeaderParameter, "X-ElasticEmail-ApiKey", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -274,7 +270,6 @@ export const WebhookApiAxiosParamCreator = function (configuration?: Configurati
 
 /**
  * WebhookApi - functional programming interface
- * @export
  */
 export const WebhookApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = WebhookApiAxiosParamCreator(configuration)
@@ -364,7 +359,6 @@ export const WebhookApiFp = function(configuration?: Configuration) {
 
 /**
  * WebhookApi - factory interface
- * @export
  */
 export const WebhookApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = WebhookApiFp(configuration)
@@ -436,8 +430,6 @@ export const WebhookApiFactory = function (configuration?: Configuration, basePa
 
 /**
  * WebhookApi - interface
- * @export
- * @interface WebhookApi
  */
 export interface WebhookApiInterface {
     /**
@@ -446,7 +438,6 @@ export interface WebhookApiInterface {
      * @param {string} publicid 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhookApiInterface
      */
     webhookByPublicidDelete(publicid: string, options?: RawAxiosRequestConfig): AxiosPromise<void>;
 
@@ -456,7 +447,6 @@ export interface WebhookApiInterface {
      * @param {string} publicid 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhookApiInterface
      */
     webhookByPublicidGet(publicid: string, options?: RawAxiosRequestConfig): AxiosPromise<Webhook>;
 
@@ -467,7 +457,6 @@ export interface WebhookApiInterface {
      * @param {WebhookUpdatePayload} webhookUpdatePayload 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhookApiInterface
      */
     webhookByPublicidPut(publicid: string, webhookUpdatePayload: WebhookUpdatePayload, options?: RawAxiosRequestConfig): AxiosPromise<Webhook>;
 
@@ -477,7 +466,6 @@ export interface WebhookApiInterface {
      * @param {string} publicid 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhookApiInterface
      */
     webhookByPublicidSecretRotatePost(publicid: string, options?: RawAxiosRequestConfig): AxiosPromise<Webhook>;
 
@@ -488,7 +476,6 @@ export interface WebhookApiInterface {
      * @param {number} [offset] How many items should be returned ahead.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhookApiInterface
      */
     webhookGet(limit?: number, offset?: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<Webhook>>;
 
@@ -498,7 +485,6 @@ export interface WebhookApiInterface {
      * @param {WebhookCreatePayload} webhookCreatePayload 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhookApiInterface
      */
     webhookPost(webhookCreatePayload: WebhookCreatePayload, options?: RawAxiosRequestConfig): AxiosPromise<Webhook>;
 
@@ -506,9 +492,6 @@ export interface WebhookApiInterface {
 
 /**
  * WebhookApi - object-oriented interface
- * @export
- * @class WebhookApi
- * @extends {BaseAPI}
  */
 export class WebhookApi extends BaseAPI implements WebhookApiInterface {
     /**
@@ -517,7 +500,6 @@ export class WebhookApi extends BaseAPI implements WebhookApiInterface {
      * @param {string} publicid 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhookApi
      */
     public webhookByPublicidDelete(publicid: string, options?: RawAxiosRequestConfig) {
         return WebhookApiFp(this.configuration).webhookByPublicidDelete(publicid, options).then((request) => request(this.axios, this.basePath));
@@ -529,7 +511,6 @@ export class WebhookApi extends BaseAPI implements WebhookApiInterface {
      * @param {string} publicid 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhookApi
      */
     public webhookByPublicidGet(publicid: string, options?: RawAxiosRequestConfig) {
         return WebhookApiFp(this.configuration).webhookByPublicidGet(publicid, options).then((request) => request(this.axios, this.basePath));
@@ -542,7 +523,6 @@ export class WebhookApi extends BaseAPI implements WebhookApiInterface {
      * @param {WebhookUpdatePayload} webhookUpdatePayload 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhookApi
      */
     public webhookByPublicidPut(publicid: string, webhookUpdatePayload: WebhookUpdatePayload, options?: RawAxiosRequestConfig) {
         return WebhookApiFp(this.configuration).webhookByPublicidPut(publicid, webhookUpdatePayload, options).then((request) => request(this.axios, this.basePath));
@@ -554,7 +534,6 @@ export class WebhookApi extends BaseAPI implements WebhookApiInterface {
      * @param {string} publicid 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhookApi
      */
     public webhookByPublicidSecretRotatePost(publicid: string, options?: RawAxiosRequestConfig) {
         return WebhookApiFp(this.configuration).webhookByPublicidSecretRotatePost(publicid, options).then((request) => request(this.axios, this.basePath));
@@ -567,7 +546,6 @@ export class WebhookApi extends BaseAPI implements WebhookApiInterface {
      * @param {number} [offset] How many items should be returned ahead.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhookApi
      */
     public webhookGet(limit?: number, offset?: number, options?: RawAxiosRequestConfig) {
         return WebhookApiFp(this.configuration).webhookGet(limit, offset, options).then((request) => request(this.axios, this.basePath));
@@ -579,7 +557,6 @@ export class WebhookApi extends BaseAPI implements WebhookApiInterface {
      * @param {WebhookCreatePayload} webhookCreatePayload 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof WebhookApi
      */
     public webhookPost(webhookCreatePayload: WebhookCreatePayload, options?: RawAxiosRequestConfig) {
         return WebhookApiFp(this.configuration).webhookPost(webhookCreatePayload, options).then((request) => request(this.axios, this.basePath));

@@ -14,15 +14,10 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const SplitOptimizationType = {
     Opens: 'Opens',
-    Clicks: 'Clicks'
+    Clicks: 'Clicks',
 } as const;
 
 export type SplitOptimizationType = typeof SplitOptimizationType[keyof typeof SplitOptimizationType];

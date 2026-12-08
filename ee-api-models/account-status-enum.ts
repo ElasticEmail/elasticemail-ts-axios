@@ -14,17 +14,12 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const AccountStatusEnum = {
     Disabled: 'Disabled',
     UnderReview: 'UnderReview',
     NeverSignedIn: 'NeverSignedIn',
-    Active: 'Active'
+    Active: 'Active',
 } as const;
 
 export type AccountStatusEnum = typeof AccountStatusEnum[keyof typeof AccountStatusEnum];

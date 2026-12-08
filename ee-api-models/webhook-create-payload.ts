@@ -19,75 +19,27 @@ import type { WebhookDeliveryMethod } from './webhook-delivery-method';
 
 /**
  * Create webhook payload
- * @export
- * @interface WebhookCreatePayload
  */
 export interface WebhookCreatePayload {
     /**
      * Filename
-     * @type {string}
-     * @memberof WebhookCreatePayload
      */
     'Name': string;
     /**
      * URL of notification.
-     * @type {string}
-     * @memberof WebhookCreatePayload
      */
     'URL': string;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof WebhookCreatePayload
-     */
     'NotifyOncePerEmail'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof WebhookCreatePayload
-     */
     'NotificationForSent'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof WebhookCreatePayload
-     */
     'NotificationForOpened'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof WebhookCreatePayload
-     */
     'NotificationForClicked'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof WebhookCreatePayload
-     */
     'NotificationForUnsubscribed'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof WebhookCreatePayload
-     */
     'NotificationForAbuseReport'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof WebhookCreatePayload
-     */
     'NotificationForError'?: boolean;
     /**
      * Sign every request with HMAC-SHA256. Can be set only when the webhook is created. Default: false.
-     * @type {boolean}
-     * @memberof WebhookCreatePayload
      */
     'EnableSigning'?: boolean | null;
-    /**
-     * 
-     * @type {WebhookDeliveryMethod}
-     * @memberof WebhookCreatePayload
-     */
     'DeliveryMethod'?: WebhookDeliveryMethod;
 }
 

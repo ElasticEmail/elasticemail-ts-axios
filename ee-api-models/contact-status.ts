@@ -14,11 +14,6 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const ContactStatus = {
     Transactional: 'Transactional',
@@ -29,7 +24,7 @@ export const ContactStatus = {
     Abuse: 'Abuse',
     Inactive: 'Inactive',
     Stale: 'Stale',
-    NotConfirmed: 'NotConfirmed'
+    NotConfirmed: 'NotConfirmed',
 } as const;
 
 export type ContactStatus = typeof ContactStatus[keyof typeof ContactStatus];

@@ -16,8 +16,6 @@
 
 /**
  * Type of event
- * @export
- * @enum {string}
  */
 
 export const EventType = {
@@ -31,7 +29,7 @@ export const EventType = {
     Complaint: 'Complaint',
     Bounce: 'Bounce',
     TransactionalUnsubscribe: 'TransactionalUnsubscribe',
-    Suppress: 'Suppress'
+    Suppress: 'Suppress',
 } as const;
 
 export type EventType = typeof EventType[keyof typeof EventType];

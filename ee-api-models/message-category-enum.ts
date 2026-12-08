@@ -14,11 +14,6 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const MessageCategoryEnum = {
     Unknown: 'Unknown',
@@ -37,7 +32,7 @@ export const MessageCategoryEnum = {
     CodeError: 'CodeError',
     ManualCancel: 'ManualCancel',
     ConnectionTerminated: 'ConnectionTerminated',
-    NotDelivered: 'NotDelivered'
+    NotDelivered: 'NotDelivered',
 } as const;
 
 export type MessageCategoryEnum = typeof MessageCategoryEnum[keyof typeof MessageCategoryEnum];

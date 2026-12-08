@@ -14,16 +14,11 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const ConsentTracking = {
     Unknown: 'Unknown',
     Allow: 'Allow',
-    Deny: 'Deny'
+    Deny: 'Deny',
 } as const;
 
 export type ConsentTracking = typeof ConsentTracking[keyof typeof ConsentTracking];

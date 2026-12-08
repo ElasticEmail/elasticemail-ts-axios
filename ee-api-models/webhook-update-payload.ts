@@ -16,69 +16,23 @@
 
 /**
  * Update webhook payload
- * @export
- * @interface WebhookUpdatePayload
  */
 export interface WebhookUpdatePayload {
     /**
      * Filename
-     * @type {string}
-     * @memberof WebhookUpdatePayload
      */
     'Name'?: string;
     /**
      * URL of notification.
-     * @type {string}
-     * @memberof WebhookUpdatePayload
      */
     'URL'?: string;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof WebhookUpdatePayload
-     */
     'NotifyOncePerEmail'?: boolean | null;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof WebhookUpdatePayload
-     */
     'NotificationForSent'?: boolean | null;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof WebhookUpdatePayload
-     */
     'NotificationForOpened'?: boolean | null;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof WebhookUpdatePayload
-     */
     'NotificationForClicked'?: boolean | null;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof WebhookUpdatePayload
-     */
     'NotificationForUnsubscribed'?: boolean | null;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof WebhookUpdatePayload
-     */
     'NotificationForAbuseReport'?: boolean | null;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof WebhookUpdatePayload
-     */
     'NotificationForError'?: boolean | null;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof WebhookUpdatePayload
-     */
     'IsEnabled'?: boolean | null;
 }
 

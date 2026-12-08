@@ -16,8 +16,6 @@
 
 /**
  * HTTP or HTTPS Protocal used for link tracking.
- * @export
- * @enum {string}
  */
 
 export const TrackingType = {
@@ -26,7 +24,7 @@ export const TrackingType = {
     Http: 'Http',
     ExternalHttps: 'ExternalHttps',
     InternalCertHttps: 'InternalCertHttps',
-    LetsEncryptCert: 'LetsEncryptCert'
+    LetsEncryptCert: 'LetsEncryptCert',
 } as const;
 
 export type TrackingType = typeof TrackingType[keyof typeof TrackingType];

@@ -19,104 +19,43 @@ import type { WebhookDeliveryMethod } from './webhook-delivery-method';
 
 /**
  * Notification webhook setting
- * @export
- * @interface Webhook
  */
 export interface Webhook {
     /**
      * Public webhook ID
-     * @type {string}
-     * @memberof Webhook
      */
     'WebhookID'?: string;
     /**
      * Filename
-     * @type {string}
-     * @memberof Webhook
      */
     'Name'?: string;
     /**
      * Creation date.
-     * @type {string}
-     * @memberof Webhook
      */
     'DateCreated'?: string | null;
     /**
      * Last change date
-     * @type {string}
-     * @memberof Webhook
      */
     'DateUpdated'?: string | null;
     /**
      * URL of notification.
-     * @type {string}
-     * @memberof Webhook
      */
     'URL'?: string;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof Webhook
-     */
     'NotifyOncePerEmail'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof Webhook
-     */
     'NotificationForSent'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof Webhook
-     */
     'NotificationForOpened'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof Webhook
-     */
     'NotificationForClicked'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof Webhook
-     */
     'NotificationForUnsubscribed'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof Webhook
-     */
     'NotificationForAbuseReport'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof Webhook
-     */
     'NotificationForError'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof Webhook
-     */
     'IsEnabled'?: boolean;
     /**
      * Requests carry an HMAC-SHA256 signature. Chosen when the webhook is created and can\'t be changed.
-     * @type {boolean}
-     * @memberof Webhook
      */
     'SigningEnabled'?: boolean;
-    /**
-     * 
-     * @type {WebhookDeliveryMethod}
-     * @memberof Webhook
-     */
     'DeliveryMethod'?: WebhookDeliveryMethod;
     /**
      * Signing secret - returned only once, when a webhook is created with signing or its secret is rotated. Store it safely.
-     * @type {string}
-     * @memberof Webhook
      */
     'SigningSecret'?: string;
 }

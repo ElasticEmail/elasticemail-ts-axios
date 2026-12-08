@@ -273,7 +273,7 @@ Function ||
 ## API reference
 
 <!-- BEGIN GENERATED:api-reference -->
-All URIs are relative to `https://api.elasticemail.com/v4`. The SDK covers **115 endpoints** across 16 API classes: `CampaignsApi`, `ContactsApi`, `DomainsApi`, `EmailsApi`, `EventsApi`, `FilesApi`, `InboundRouteApi`, `ListsApi`, `SecurityApi`, `SegmentsApi`, `StatisticsApi`, `SubAccountsApi`, `SuppressionsApi`, `TemplatesApi`, `VerificationsApi` and `WebhookApi`.
+All URIs are relative to `https://api.elasticemail.com/v4`. The SDK covers **117 endpoints** across 18 API classes: `AccountApi`, `AccountsApi`, `CampaignsApi`, `ContactsApi`, `DomainsApi`, `EmailsApi`, `EventsApi`, `FilesApi`, `InboundRouteApi`, `ListsApi`, `SecurityApi`, `SegmentsApi`, `StatisticsApi`, `SubAccountsApi`, `SuppressionsApi`, `TemplatesApi`, `VerificationsApi` and `WebhookApi`.
 
 <details>
 <summary><strong>Show all endpoints</strong></summary>
@@ -283,6 +283,8 @@ All URIs are relative to *https://api.elasticemail.com/v4*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+*AccountApi* | [**accountGet**](ee-api/account-api.ts) | **GET** /account | Load Account
+*AccountsApi* | [**accountsGet**](ee-api/accounts-api.ts) | **GET** /accounts | Load Available Accounts
 *CampaignsApi* | [**campaignsAutomationByNameTriggerPost**](ee-api/campaigns-api.ts) | **POST** /campaigns/automation/{name}/trigger | Trigger Automation for Contact
 *CampaignsApi* | [**campaignsByNameDelete**](ee-api/campaigns-api.ts) | **DELETE** /campaigns/{name} | Delete Campaign
 *CampaignsApi* | [**campaignsByNameGet**](ee-api/campaigns-api.ts) | **GET** /campaigns/{name} | Load Campaign
@@ -408,14 +410,18 @@ Class | Method | HTTP request | Description
 All models are TypeScript interfaces (or `as const` enums) exported from the package root.
 
 <details>
-<summary><strong>Show all 99 models</strong></summary>
+<summary><strong>Show all 108 models</strong></summary>
 
  - [AccessLevel](ee-api-models/access-level.ts)
+ - [Account](ee-api-models/account.ts)
  - [AccountStatusEnum](ee-api-models/account-status-enum.ts)
+ - [AccountSummary](ee-api-models/account-summary.ts)
  - [ApiKey](ee-api-models/api-key.ts)
  - [ApiKeyPayload](ee-api-models/api-key-payload.ts)
+ - [BillingDetails](ee-api-models/billing-details.ts)
  - [BodyContentType](ee-api-models/body-content-type.ts)
  - [BodyPart](ee-api-models/body-part.ts)
+ - [BrandingDetails](ee-api-models/branding-details.ts)
  - [Campaign](ee-api-models/campaign.ts)
  - [CampaignOptions](ee-api-models/campaign-options.ts)
  - [CampaignRecipient](ee-api-models/campaign-recipient.ts)
@@ -460,9 +466,11 @@ All models are TypeScript interfaces (or `as const` enums) exported from the pac
  - [ExportFileFormats](ee-api-models/export-file-formats.ts)
  - [ExportLink](ee-api-models/export-link.ts)
  - [ExportStatus](ee-api-models/export-status.ts)
+ - [FeatureDetails](ee-api-models/feature-details.ts)
  - [FileInfo](ee-api-models/file-info.ts)
  - [FilePayload](ee-api-models/file-payload.ts)
  - [FileUploadResult](ee-api-models/file-upload-result.ts)
+ - [IdentityDetails](ee-api-models/identity-details.ts)
  - [InboundPayload](ee-api-models/inbound-payload.ts)
  - [InboundRoute](ee-api-models/inbound-route.ts)
  - [InboundRouteActionType](ee-api-models/inbound-route-action-type.ts)
@@ -478,9 +486,11 @@ All models are TypeScript interfaces (or `as const` enums) exported from the pac
  - [NewApiKey](ee-api-models/new-api-key.ts)
  - [NewSmtpCredentials](ee-api-models/new-smtp-credentials.ts)
  - [Options](ee-api-models/options.ts)
+ - [ProfileDetails](ee-api-models/profile-details.ts)
  - [RecipientEvent](ee-api-models/recipient-event.ts)
  - [Segment](ee-api-models/segment.ts)
  - [SegmentPayload](ee-api-models/segment-payload.ts)
+ - [SendingDetails](ee-api-models/sending-details.ts)
  - [SmtpCredentials](ee-api-models/smtp-credentials.ts)
  - [SmtpCredentialsPayload](ee-api-models/smtp-credentials-payload.ts)
  - [SortOrderItem](ee-api-models/sort-order-item.ts)
@@ -501,6 +511,7 @@ All models are TypeScript interfaces (or `as const` enums) exported from the pac
  - [TrackingType](ee-api-models/tracking-type.ts)
  - [TrackingValidationStatus](ee-api-models/tracking-validation-status.ts)
  - [TransactionalRecipient](ee-api-models/transactional-recipient.ts)
+ - [UsageDetails](ee-api-models/usage-details.ts)
  - [Utm](ee-api-models/utm.ts)
  - [VerificationFileResult](ee-api-models/verification-file-result.ts)
  - [VerificationFileResultDetails](ee-api-models/verification-file-result-details.ts)
@@ -532,8 +543,8 @@ The SDK follows the Elastic Email API v4. Package versions are listed on [npm](h
 <summary>Build details</summary>
 
 - API version: 4.0.0
-- SDK version: 4.4.0
-- Generator version: 7.11.0
+- SDK version: 4.5.0
+- Generator version: 7.27.0
 - Build package: `org.openapitools.codegen.languages.TypeScriptAxiosClientCodegen`
 
 </details>

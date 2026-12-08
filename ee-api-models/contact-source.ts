@@ -14,11 +14,6 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const ContactSource = {
     DeliveryApi: 'DeliveryApi',
@@ -29,7 +24,7 @@ export const ContactSource = {
     VerificationApi: 'VerificationApi',
     FileVerificationApi: 'FileVerificationApi',
     PilotBillingPlan: 'PilotBillingPlan',
-    PaidNewsletter: 'PaidNewsletter'
+    PaidNewsletter: 'PaidNewsletter',
 } as const;
 
 export type ContactSource = typeof ContactSource[keyof typeof ContactSource];

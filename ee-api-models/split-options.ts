@@ -19,20 +19,11 @@ import type { SplitOptimizationType } from './split-optimization-type';
 
 /**
  * Optional A/X split campaign options
- * @export
- * @interface SplitOptions
  */
 export interface SplitOptions {
-    /**
-     * 
-     * @type {SplitOptimizationType}
-     * @memberof SplitOptions
-     */
     'OptimizeFor'?: SplitOptimizationType;
     /**
      * For how long should the results be measured until determining the winner template (content)
-     * @type {number}
-     * @memberof SplitOptions
      */
     'OptimizePeriodMinutes'?: number;
 }

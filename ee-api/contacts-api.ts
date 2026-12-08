@@ -18,7 +18,7 @@ import type { AxiosPromise, AxiosInstance, RawAxiosRequestConfig } from 'axios';
 import globalAxios from 'axios';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
@@ -39,7 +39,6 @@ import type { ExportLink } from '../ee-api-models';
 import type { ExportStatus } from '../ee-api-models';
 /**
  * ContactsApi - axios parameter creator
- * @export
  */
 export const ContactsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -54,7 +53,7 @@ export const ContactsApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'email' is not null or undefined
             assertParamExists('contactsByEmailDelete', 'email', email)
             const localVarPath = `/contacts/{email}`
-                .replace(`{${"email"}}`, encodeURIComponent(String(email)));
+                .replace('{email}', encodeURIComponent(String(email)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -70,7 +69,6 @@ export const ContactsApiAxiosParamCreator = function (configuration?: Configurat
             await setApiKeyToObject(localVarHeaderParameter, "X-ElasticEmail-ApiKey", configuration)
 
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -91,7 +89,7 @@ export const ContactsApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'email' is not null or undefined
             assertParamExists('contactsByEmailGet', 'email', email)
             const localVarPath = `/contacts/{email}`
-                .replace(`{${"email"}}`, encodeURIComponent(String(email)));
+                .replace('{email}', encodeURIComponent(String(email)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -106,8 +104,8 @@ export const ContactsApiAxiosParamCreator = function (configuration?: Configurat
             // authentication apikey required
             await setApiKeyToObject(localVarHeaderParameter, "X-ElasticEmail-ApiKey", configuration)
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -131,7 +129,7 @@ export const ContactsApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'contactUpdatePayload' is not null or undefined
             assertParamExists('contactsByEmailPut', 'contactUpdatePayload', contactUpdatePayload)
             const localVarPath = `/contacts/{email}`
-                .replace(`{${"email"}}`, encodeURIComponent(String(email)));
+                .replace('{email}', encodeURIComponent(String(email)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -146,9 +144,8 @@ export const ContactsApiAxiosParamCreator = function (configuration?: Configurat
             // authentication apikey required
             await setApiKeyToObject(localVarHeaderParameter, "X-ElasticEmail-ApiKey", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -185,8 +182,6 @@ export const ContactsApiAxiosParamCreator = function (configuration?: Configurat
             // authentication apikey required
             await setApiKeyToObject(localVarHeaderParameter, "X-ElasticEmail-ApiKey", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
@@ -210,7 +205,7 @@ export const ContactsApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'id' is not null or undefined
             assertParamExists('contactsExportByIdStatusGet', 'id', id)
             const localVarPath = `/contacts/export/{id}/status`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -225,8 +220,8 @@ export const ContactsApiAxiosParamCreator = function (configuration?: Configurat
             // authentication apikey required
             await setApiKeyToObject(localVarHeaderParameter, "X-ElasticEmail-ApiKey", configuration)
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -283,8 +278,8 @@ export const ContactsApiAxiosParamCreator = function (configuration?: Configurat
                 localVarQueryParameter['fileName'] = fileName;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -326,8 +321,8 @@ export const ContactsApiAxiosParamCreator = function (configuration?: Configurat
                 localVarQueryParameter['offset'] = offset;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -342,7 +337,7 @@ export const ContactsApiAxiosParamCreator = function (configuration?: Configurat
          * @summary Upload Contacts
          * @param {string} [listName] Name of an existing list to add these contacts to
          * @param {string} [encodingName] In what encoding the file is uploaded
-         * @param {string} [fileUrl] Optional url of csv to import
+         * @param {string} [fileUrl] Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one.
          * @param {File} [file] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -380,10 +375,8 @@ export const ContactsApiAxiosParamCreator = function (configuration?: Configurat
             if (file !== undefined) { 
                 localVarFormParams.append('file', file as any);
             }
-    
-    
             localVarHeaderParameter['Content-Type'] = 'multipart/form-data';
-    
+
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -424,9 +417,8 @@ export const ContactsApiAxiosParamCreator = function (configuration?: Configurat
                 localVarQueryParameter['listnames'] = listnames;
             }
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -443,7 +435,6 @@ export const ContactsApiAxiosParamCreator = function (configuration?: Configurat
 
 /**
  * ContactsApi - functional programming interface
- * @export
  */
 export const ContactsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = ContactsApiAxiosParamCreator(configuration)
@@ -550,7 +541,7 @@ export const ContactsApiFp = function(configuration?: Configuration) {
          * @summary Upload Contacts
          * @param {string} [listName] Name of an existing list to add these contacts to
          * @param {string} [encodingName] In what encoding the file is uploaded
-         * @param {string} [fileUrl] Optional url of csv to import
+         * @param {string} [fileUrl] Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one.
          * @param {File} [file] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -580,7 +571,6 @@ export const ContactsApiFp = function(configuration?: Configuration) {
 
 /**
  * ContactsApi - factory interface
- * @export
  */
 export const ContactsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = ContactsApiFp(configuration)
@@ -666,7 +656,7 @@ export const ContactsApiFactory = function (configuration?: Configuration, baseP
          * @summary Upload Contacts
          * @param {string} [listName] Name of an existing list to add these contacts to
          * @param {string} [encodingName] In what encoding the file is uploaded
-         * @param {string} [fileUrl] Optional url of csv to import
+         * @param {string} [fileUrl] Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one.
          * @param {File} [file] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -690,8 +680,6 @@ export const ContactsApiFactory = function (configuration?: Configuration, baseP
 
 /**
  * ContactsApi - interface
- * @export
- * @interface ContactsApi
  */
 export interface ContactsApiInterface {
     /**
@@ -700,7 +688,6 @@ export interface ContactsApiInterface {
      * @param {string} email Proper email address.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContactsApiInterface
      */
     contactsByEmailDelete(email: string, options?: RawAxiosRequestConfig): AxiosPromise<void>;
 
@@ -710,7 +697,6 @@ export interface ContactsApiInterface {
      * @param {string} email Proper email address.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContactsApiInterface
      */
     contactsByEmailGet(email: string, options?: RawAxiosRequestConfig): AxiosPromise<Contact>;
 
@@ -721,7 +707,6 @@ export interface ContactsApiInterface {
      * @param {ContactUpdatePayload} contactUpdatePayload 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContactsApiInterface
      */
     contactsByEmailPut(email: string, contactUpdatePayload: ContactUpdatePayload, options?: RawAxiosRequestConfig): AxiosPromise<Contact>;
 
@@ -731,7 +716,6 @@ export interface ContactsApiInterface {
      * @param {EmailsPayload} emailsPayload Provide either rule or a list of emails, not both.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContactsApiInterface
      */
     contactsDeletePost(emailsPayload: EmailsPayload, options?: RawAxiosRequestConfig): AxiosPromise<void>;
 
@@ -741,7 +725,6 @@ export interface ContactsApiInterface {
      * @param {string} id ID of the exported file
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContactsApiInterface
      */
     contactsExportByIdStatusGet(id: string, options?: RawAxiosRequestConfig): AxiosPromise<ExportStatus>;
 
@@ -755,7 +738,6 @@ export interface ContactsApiInterface {
      * @param {string} [fileName] Name of your file including extension.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContactsApiInterface
      */
     contactsExportPost(fileFormat?: ExportFileFormats, rule?: string, emails?: Array<string>, compressionFormat?: CompressionFormat, fileName?: string, options?: RawAxiosRequestConfig): AxiosPromise<ExportLink>;
 
@@ -766,7 +748,6 @@ export interface ContactsApiInterface {
      * @param {number} [offset] How many items should be returned ahead.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContactsApiInterface
      */
     contactsGet(limit?: number, offset?: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<Contact>>;
 
@@ -775,11 +756,10 @@ export interface ContactsApiInterface {
      * @summary Upload Contacts
      * @param {string} [listName] Name of an existing list to add these contacts to
      * @param {string} [encodingName] In what encoding the file is uploaded
-     * @param {string} [fileUrl] Optional url of csv to import
+     * @param {string} [fileUrl] Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one.
      * @param {File} [file] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContactsApiInterface
      */
     contactsImportPost(listName?: string, encodingName?: string, fileUrl?: string, file?: File, options?: RawAxiosRequestConfig): AxiosPromise<void>;
 
@@ -790,7 +770,6 @@ export interface ContactsApiInterface {
      * @param {Array<string>} [listnames] Names of lists to which the uploaded contacts should be added to
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContactsApiInterface
      */
     contactsPost(contactPayload: Array<ContactPayload>, listnames?: Array<string>, options?: RawAxiosRequestConfig): AxiosPromise<Array<Contact>>;
 
@@ -798,9 +777,6 @@ export interface ContactsApiInterface {
 
 /**
  * ContactsApi - object-oriented interface
- * @export
- * @class ContactsApi
- * @extends {BaseAPI}
  */
 export class ContactsApi extends BaseAPI implements ContactsApiInterface {
     /**
@@ -809,7 +785,6 @@ export class ContactsApi extends BaseAPI implements ContactsApiInterface {
      * @param {string} email Proper email address.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContactsApi
      */
     public contactsByEmailDelete(email: string, options?: RawAxiosRequestConfig) {
         return ContactsApiFp(this.configuration).contactsByEmailDelete(email, options).then((request) => request(this.axios, this.basePath));
@@ -821,7 +796,6 @@ export class ContactsApi extends BaseAPI implements ContactsApiInterface {
      * @param {string} email Proper email address.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContactsApi
      */
     public contactsByEmailGet(email: string, options?: RawAxiosRequestConfig) {
         return ContactsApiFp(this.configuration).contactsByEmailGet(email, options).then((request) => request(this.axios, this.basePath));
@@ -834,7 +808,6 @@ export class ContactsApi extends BaseAPI implements ContactsApiInterface {
      * @param {ContactUpdatePayload} contactUpdatePayload 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContactsApi
      */
     public contactsByEmailPut(email: string, contactUpdatePayload: ContactUpdatePayload, options?: RawAxiosRequestConfig) {
         return ContactsApiFp(this.configuration).contactsByEmailPut(email, contactUpdatePayload, options).then((request) => request(this.axios, this.basePath));
@@ -846,7 +819,6 @@ export class ContactsApi extends BaseAPI implements ContactsApiInterface {
      * @param {EmailsPayload} emailsPayload Provide either rule or a list of emails, not both.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContactsApi
      */
     public contactsDeletePost(emailsPayload: EmailsPayload, options?: RawAxiosRequestConfig) {
         return ContactsApiFp(this.configuration).contactsDeletePost(emailsPayload, options).then((request) => request(this.axios, this.basePath));
@@ -858,7 +830,6 @@ export class ContactsApi extends BaseAPI implements ContactsApiInterface {
      * @param {string} id ID of the exported file
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContactsApi
      */
     public contactsExportByIdStatusGet(id: string, options?: RawAxiosRequestConfig) {
         return ContactsApiFp(this.configuration).contactsExportByIdStatusGet(id, options).then((request) => request(this.axios, this.basePath));
@@ -874,7 +845,6 @@ export class ContactsApi extends BaseAPI implements ContactsApiInterface {
      * @param {string} [fileName] Name of your file including extension.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContactsApi
      */
     public contactsExportPost(fileFormat?: ExportFileFormats, rule?: string, emails?: Array<string>, compressionFormat?: CompressionFormat, fileName?: string, options?: RawAxiosRequestConfig) {
         return ContactsApiFp(this.configuration).contactsExportPost(fileFormat, rule, emails, compressionFormat, fileName, options).then((request) => request(this.axios, this.basePath));
@@ -887,7 +857,6 @@ export class ContactsApi extends BaseAPI implements ContactsApiInterface {
      * @param {number} [offset] How many items should be returned ahead.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContactsApi
      */
     public contactsGet(limit?: number, offset?: number, options?: RawAxiosRequestConfig) {
         return ContactsApiFp(this.configuration).contactsGet(limit, offset, options).then((request) => request(this.axios, this.basePath));
@@ -898,11 +867,10 @@ export class ContactsApi extends BaseAPI implements ContactsApiInterface {
      * @summary Upload Contacts
      * @param {string} [listName] Name of an existing list to add these contacts to
      * @param {string} [encodingName] In what encoding the file is uploaded
-     * @param {string} [fileUrl] Optional url of csv to import
+     * @param {string} [fileUrl] Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one.
      * @param {File} [file] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContactsApi
      */
     public contactsImportPost(listName?: string, encodingName?: string, fileUrl?: string, file?: File, options?: RawAxiosRequestConfig) {
         return ContactsApiFp(this.configuration).contactsImportPost(listName, encodingName, fileUrl, file, options).then((request) => request(this.axios, this.basePath));
@@ -915,7 +883,6 @@ export class ContactsApi extends BaseAPI implements ContactsApiInterface {
      * @param {Array<string>} [listnames] Names of lists to which the uploaded contacts should be added to
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof ContactsApi
      */
     public contactsPost(contactPayload: Array<ContactPayload>, listnames?: Array<string>, options?: RawAxiosRequestConfig) {
         return ContactsApiFp(this.configuration).contactsPost(contactPayload, listnames, options).then((request) => request(this.axios, this.basePath));

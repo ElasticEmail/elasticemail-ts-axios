@@ -16,38 +16,14 @@
 
 /**
  * Content of the DKIM record to be added to DNS for the domain.
- * @export
- * @interface DKIMRecord
  */
 export interface DKIMRecord {
-    /**
-     * 
-     * @type {string}
-     * @memberof DKIMRecord
-     */
     'Selector'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof DKIMRecord
-     */
     'PublicKey'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof DKIMRecord
-     */
     'HostName'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof DKIMRecord
-     */
     'RecordValue'?: string;
     /**
      * Name of selected domain.
-     * @type {string}
-     * @memberof DKIMRecord
      */
     'Domain'?: string;
 }

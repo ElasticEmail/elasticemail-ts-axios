@@ -18,7 +18,7 @@ import type { AxiosPromise, AxiosInstance, RawAxiosRequestConfig } from 'axios';
 import globalAxios from 'axios';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
@@ -35,7 +35,6 @@ import type { SmtpCredentials } from '../ee-api-models';
 import type { SmtpCredentialsPayload } from '../ee-api-models';
 /**
  * SecurityApi - axios parameter creator
- * @export
  */
 export const SecurityApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -51,7 +50,7 @@ export const SecurityApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'name' is not null or undefined
             assertParamExists('securityApikeysByNameDelete', 'name', name)
             const localVarPath = `/security/apikeys/{name}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
+                .replace('{name}', encodeURIComponent(String(name)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -71,7 +70,6 @@ export const SecurityApiAxiosParamCreator = function (configuration?: Configurat
             }
 
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -93,7 +91,7 @@ export const SecurityApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'name' is not null or undefined
             assertParamExists('securityApikeysByNameGet', 'name', name)
             const localVarPath = `/security/apikeys/{name}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
+                .replace('{name}', encodeURIComponent(String(name)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -112,8 +110,8 @@ export const SecurityApiAxiosParamCreator = function (configuration?: Configurat
                 localVarQueryParameter['subaccount'] = subaccount;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -137,7 +135,7 @@ export const SecurityApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'apiKeyPayload' is not null or undefined
             assertParamExists('securityApikeysByNamePut', 'apiKeyPayload', apiKeyPayload)
             const localVarPath = `/security/apikeys/{name}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
+                .replace('{name}', encodeURIComponent(String(name)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -152,9 +150,8 @@ export const SecurityApiAxiosParamCreator = function (configuration?: Configurat
             // authentication apikey required
             await setApiKeyToObject(localVarHeaderParameter, "X-ElasticEmail-ApiKey", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -193,8 +190,8 @@ export const SecurityApiAxiosParamCreator = function (configuration?: Configurat
                 localVarQueryParameter['subaccount'] = subaccount;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -229,9 +226,8 @@ export const SecurityApiAxiosParamCreator = function (configuration?: Configurat
             // authentication apikey required
             await setApiKeyToObject(localVarHeaderParameter, "X-ElasticEmail-ApiKey", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -255,7 +251,7 @@ export const SecurityApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'name' is not null or undefined
             assertParamExists('securitySmtpByNameDelete', 'name', name)
             const localVarPath = `/security/smtp/{name}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
+                .replace('{name}', encodeURIComponent(String(name)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -275,7 +271,6 @@ export const SecurityApiAxiosParamCreator = function (configuration?: Configurat
             }
 
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -297,7 +292,7 @@ export const SecurityApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'name' is not null or undefined
             assertParamExists('securitySmtpByNameGet', 'name', name)
             const localVarPath = `/security/smtp/{name}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
+                .replace('{name}', encodeURIComponent(String(name)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -316,8 +311,8 @@ export const SecurityApiAxiosParamCreator = function (configuration?: Configurat
                 localVarQueryParameter['subaccount'] = subaccount;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -341,7 +336,7 @@ export const SecurityApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'smtpCredentialsPayload' is not null or undefined
             assertParamExists('securitySmtpByNamePut', 'smtpCredentialsPayload', smtpCredentialsPayload)
             const localVarPath = `/security/smtp/{name}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
+                .replace('{name}', encodeURIComponent(String(name)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -356,9 +351,8 @@ export const SecurityApiAxiosParamCreator = function (configuration?: Configurat
             // authentication apikey required
             await setApiKeyToObject(localVarHeaderParameter, "X-ElasticEmail-ApiKey", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -397,8 +391,8 @@ export const SecurityApiAxiosParamCreator = function (configuration?: Configurat
                 localVarQueryParameter['subaccount'] = subaccount;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -433,9 +427,8 @@ export const SecurityApiAxiosParamCreator = function (configuration?: Configurat
             // authentication apikey required
             await setApiKeyToObject(localVarHeaderParameter, "X-ElasticEmail-ApiKey", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -452,7 +445,6 @@ export const SecurityApiAxiosParamCreator = function (configuration?: Configurat
 
 /**
  * SecurityApi - functional programming interface
- * @export
  */
 export const SecurityApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SecurityApiAxiosParamCreator(configuration)
@@ -598,7 +590,6 @@ export const SecurityApiFp = function(configuration?: Configuration) {
 
 /**
  * SecurityApi - factory interface
- * @export
  */
 export const SecurityApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SecurityApiFp(configuration)
@@ -714,8 +705,6 @@ export const SecurityApiFactory = function (configuration?: Configuration, baseP
 
 /**
  * SecurityApi - interface
- * @export
- * @interface SecurityApi
  */
 export interface SecurityApiInterface {
     /**
@@ -725,7 +714,6 @@ export interface SecurityApiInterface {
      * @param {string} [subaccount] Email of the subaccount of which ApiKey should be deleted
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SecurityApiInterface
      */
     securityApikeysByNameDelete(name: string, subaccount?: string, options?: RawAxiosRequestConfig): AxiosPromise<void>;
 
@@ -736,7 +724,6 @@ export interface SecurityApiInterface {
      * @param {string} [subaccount] Email of the subaccount of which ApiKey should be loaded. The default API key created for the subaccount has a 48-hour expiration period.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SecurityApiInterface
      */
     securityApikeysByNameGet(name: string, subaccount?: string, options?: RawAxiosRequestConfig): AxiosPromise<ApiKey>;
 
@@ -747,7 +734,6 @@ export interface SecurityApiInterface {
      * @param {ApiKeyPayload} apiKeyPayload 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SecurityApiInterface
      */
     securityApikeysByNamePut(name: string, apiKeyPayload: ApiKeyPayload, options?: RawAxiosRequestConfig): AxiosPromise<ApiKey>;
 
@@ -757,7 +743,6 @@ export interface SecurityApiInterface {
      * @param {string} [subaccount] Email of the subaccount of which ApiKeys should be loaded. The default API key created for the subaccount has a 48-hour expiration period.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SecurityApiInterface
      */
     securityApikeysGet(subaccount?: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<ApiKey>>;
 
@@ -767,7 +752,6 @@ export interface SecurityApiInterface {
      * @param {ApiKeyPayload} apiKeyPayload 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SecurityApiInterface
      */
     securityApikeysPost(apiKeyPayload: ApiKeyPayload, options?: RawAxiosRequestConfig): AxiosPromise<NewApiKey>;
 
@@ -778,7 +762,6 @@ export interface SecurityApiInterface {
      * @param {string} [subaccount] Email of the subaccount of which credential should be deleted
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SecurityApiInterface
      */
     securitySmtpByNameDelete(name: string, subaccount?: string, options?: RawAxiosRequestConfig): AxiosPromise<void>;
 
@@ -789,7 +772,6 @@ export interface SecurityApiInterface {
      * @param {string} [subaccount] Email of the subaccount of which credential should be loaded
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SecurityApiInterface
      */
     securitySmtpByNameGet(name: string, subaccount?: string, options?: RawAxiosRequestConfig): AxiosPromise<SmtpCredentials>;
 
@@ -800,7 +782,6 @@ export interface SecurityApiInterface {
      * @param {SmtpCredentialsPayload} smtpCredentialsPayload 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SecurityApiInterface
      */
     securitySmtpByNamePut(name: string, smtpCredentialsPayload: SmtpCredentialsPayload, options?: RawAxiosRequestConfig): AxiosPromise<SmtpCredentials>;
 
@@ -810,7 +791,6 @@ export interface SecurityApiInterface {
      * @param {string} [subaccount] Email of the subaccount of which credentials should be listed
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SecurityApiInterface
      */
     securitySmtpGet(subaccount?: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<SmtpCredentials>>;
 
@@ -820,7 +800,6 @@ export interface SecurityApiInterface {
      * @param {SmtpCredentialsPayload} smtpCredentialsPayload 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SecurityApiInterface
      */
     securitySmtpPost(smtpCredentialsPayload: SmtpCredentialsPayload, options?: RawAxiosRequestConfig): AxiosPromise<NewSmtpCredentials>;
 
@@ -828,9 +807,6 @@ export interface SecurityApiInterface {
 
 /**
  * SecurityApi - object-oriented interface
- * @export
- * @class SecurityApi
- * @extends {BaseAPI}
  */
 export class SecurityApi extends BaseAPI implements SecurityApiInterface {
     /**
@@ -840,7 +816,6 @@ export class SecurityApi extends BaseAPI implements SecurityApiInterface {
      * @param {string} [subaccount] Email of the subaccount of which ApiKey should be deleted
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SecurityApi
      */
     public securityApikeysByNameDelete(name: string, subaccount?: string, options?: RawAxiosRequestConfig) {
         return SecurityApiFp(this.configuration).securityApikeysByNameDelete(name, subaccount, options).then((request) => request(this.axios, this.basePath));
@@ -853,7 +828,6 @@ export class SecurityApi extends BaseAPI implements SecurityApiInterface {
      * @param {string} [subaccount] Email of the subaccount of which ApiKey should be loaded. The default API key created for the subaccount has a 48-hour expiration period.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SecurityApi
      */
     public securityApikeysByNameGet(name: string, subaccount?: string, options?: RawAxiosRequestConfig) {
         return SecurityApiFp(this.configuration).securityApikeysByNameGet(name, subaccount, options).then((request) => request(this.axios, this.basePath));
@@ -866,7 +840,6 @@ export class SecurityApi extends BaseAPI implements SecurityApiInterface {
      * @param {ApiKeyPayload} apiKeyPayload 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SecurityApi
      */
     public securityApikeysByNamePut(name: string, apiKeyPayload: ApiKeyPayload, options?: RawAxiosRequestConfig) {
         return SecurityApiFp(this.configuration).securityApikeysByNamePut(name, apiKeyPayload, options).then((request) => request(this.axios, this.basePath));
@@ -878,7 +851,6 @@ export class SecurityApi extends BaseAPI implements SecurityApiInterface {
      * @param {string} [subaccount] Email of the subaccount of which ApiKeys should be loaded. The default API key created for the subaccount has a 48-hour expiration period.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SecurityApi
      */
     public securityApikeysGet(subaccount?: string, options?: RawAxiosRequestConfig) {
         return SecurityApiFp(this.configuration).securityApikeysGet(subaccount, options).then((request) => request(this.axios, this.basePath));
@@ -890,7 +862,6 @@ export class SecurityApi extends BaseAPI implements SecurityApiInterface {
      * @param {ApiKeyPayload} apiKeyPayload 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SecurityApi
      */
     public securityApikeysPost(apiKeyPayload: ApiKeyPayload, options?: RawAxiosRequestConfig) {
         return SecurityApiFp(this.configuration).securityApikeysPost(apiKeyPayload, options).then((request) => request(this.axios, this.basePath));
@@ -903,7 +874,6 @@ export class SecurityApi extends BaseAPI implements SecurityApiInterface {
      * @param {string} [subaccount] Email of the subaccount of which credential should be deleted
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SecurityApi
      */
     public securitySmtpByNameDelete(name: string, subaccount?: string, options?: RawAxiosRequestConfig) {
         return SecurityApiFp(this.configuration).securitySmtpByNameDelete(name, subaccount, options).then((request) => request(this.axios, this.basePath));
@@ -916,7 +886,6 @@ export class SecurityApi extends BaseAPI implements SecurityApiInterface {
      * @param {string} [subaccount] Email of the subaccount of which credential should be loaded
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SecurityApi
      */
     public securitySmtpByNameGet(name: string, subaccount?: string, options?: RawAxiosRequestConfig) {
         return SecurityApiFp(this.configuration).securitySmtpByNameGet(name, subaccount, options).then((request) => request(this.axios, this.basePath));
@@ -929,7 +898,6 @@ export class SecurityApi extends BaseAPI implements SecurityApiInterface {
      * @param {SmtpCredentialsPayload} smtpCredentialsPayload 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SecurityApi
      */
     public securitySmtpByNamePut(name: string, smtpCredentialsPayload: SmtpCredentialsPayload, options?: RawAxiosRequestConfig) {
         return SecurityApiFp(this.configuration).securitySmtpByNamePut(name, smtpCredentialsPayload, options).then((request) => request(this.axios, this.basePath));
@@ -941,7 +909,6 @@ export class SecurityApi extends BaseAPI implements SecurityApiInterface {
      * @param {string} [subaccount] Email of the subaccount of which credentials should be listed
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SecurityApi
      */
     public securitySmtpGet(subaccount?: string, options?: RawAxiosRequestConfig) {
         return SecurityApiFp(this.configuration).securitySmtpGet(subaccount, options).then((request) => request(this.axios, this.basePath));
@@ -953,7 +920,6 @@ export class SecurityApi extends BaseAPI implements SecurityApiInterface {
      * @param {SmtpCredentialsPayload} smtpCredentialsPayload 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof SecurityApi
      */
     public securitySmtpPost(smtpCredentialsPayload: SmtpCredentialsPayload, options?: RawAxiosRequestConfig) {
         return SecurityApiFp(this.configuration).securitySmtpPost(smtpCredentialsPayload, options).then((request) => request(this.axios, this.basePath));

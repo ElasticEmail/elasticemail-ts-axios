@@ -16,13 +16,11 @@
 
 /**
  * FileResponse compression format
- * @export
- * @enum {string}
  */
 
 export const CompressionFormat = {
     None: 'None',
-    Zip: 'Zip'
+    Zip: 'Zip',
 } as const;
 
 export type CompressionFormat = typeof CompressionFormat[keyof typeof CompressionFormat];

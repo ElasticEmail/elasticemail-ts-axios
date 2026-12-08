@@ -14,16 +14,11 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const DeliveryOptimizationType = {
     None: 'None',
     ToEngagedFirst: 'ToEngagedFirst',
-    ByOpenTime: 'ByOpenTime'
+    ByOpenTime: 'ByOpenTime',
 } as const;
 
 export type DeliveryOptimizationType = typeof DeliveryOptimizationType[keyof typeof DeliveryOptimizationType];

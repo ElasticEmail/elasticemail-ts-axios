@@ -14,15 +14,10 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const DomainOwner = {
     Current: 'Current',
-    Parent: 'Parent'
+    Parent: 'Parent',
 } as const;
 
 export type DomainOwner = typeof DomainOwner[keyof typeof DomainOwner];

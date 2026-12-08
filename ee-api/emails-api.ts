@@ -18,7 +18,7 @@ import type { AxiosPromise, AxiosInstance, RawAxiosRequestConfig } from 'axios';
 import globalAxios from 'axios';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
@@ -35,7 +35,6 @@ import type { EmailTransactionalMessageData } from '../ee-api-models';
 import type { MergeEmailPayload } from '../ee-api-models';
 /**
  * EmailsApi - axios parameter creator
- * @export
  */
 export const EmailsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -50,7 +49,7 @@ export const EmailsApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'msgid' is not null or undefined
             assertParamExists('emailsByMsgidViewGet', 'msgid', msgid)
             const localVarPath = `/emails/{msgid}/view`
-                .replace(`{${"msgid"}}`, encodeURIComponent(String(msgid)));
+                .replace('{msgid}', encodeURIComponent(String(msgid)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -65,8 +64,8 @@ export const EmailsApiAxiosParamCreator = function (configuration?: Configuratio
             // authentication apikey required
             await setApiKeyToObject(localVarHeaderParameter, "X-ElasticEmail-ApiKey", configuration)
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -97,7 +96,7 @@ export const EmailsApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'transactionid' is not null or undefined
             assertParamExists('emailsByTransactionidStatusGet', 'transactionid', transactionid)
             const localVarPath = `/emails/{transactionid}/status`
-                .replace(`{${"transactionid"}}`, encodeURIComponent(String(transactionid)));
+                .replace('{transactionid}', encodeURIComponent(String(transactionid)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -152,8 +151,8 @@ export const EmailsApiAxiosParamCreator = function (configuration?: Configuratio
                 localVarQueryParameter['showMessageIDs'] = showMessageIDs;
             }
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -172,8 +171,8 @@ export const EmailsApiAxiosParamCreator = function (configuration?: Configuratio
          * @throws {RequiredError}
          */
         emailsMergefilePost: async (mergeEmailPayload: MergeEmailPayload, idempotencyKey?: string | RawAxiosRequestConfig, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // HAND-WRITTEN (4.4.0 back-compat, keep on regeneration): accept the pre-4.4.0
-            // call shape (payload, options), where the request options came right after the payload.
+            // ELASTICEMAIL CHANGE: accept the pre-4.4.0 call shape (payload, options), where the request
+            // options came right after the payload.
             if (idempotencyKey !== null && typeof idempotencyKey === 'object') {
                 options = idempotencyKey;
                 idempotencyKey = undefined;
@@ -195,9 +194,8 @@ export const EmailsApiAxiosParamCreator = function (configuration?: Configuratio
             // authentication apikey required
             await setApiKeyToObject(localVarHeaderParameter, "X-ElasticEmail-ApiKey", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
@@ -221,8 +219,8 @@ export const EmailsApiAxiosParamCreator = function (configuration?: Configuratio
          * @throws {RequiredError}
          */
         emailsPost: async (emailMessageData: EmailMessageData, idempotencyKey?: string | RawAxiosRequestConfig, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // HAND-WRITTEN (4.4.0 back-compat, keep on regeneration): accept the pre-4.4.0
-            // call shape (payload, options), where the request options came right after the payload.
+            // ELASTICEMAIL CHANGE: accept the pre-4.4.0 call shape (payload, options), where the request
+            // options came right after the payload.
             if (idempotencyKey !== null && typeof idempotencyKey === 'object') {
                 options = idempotencyKey;
                 idempotencyKey = undefined;
@@ -244,9 +242,8 @@ export const EmailsApiAxiosParamCreator = function (configuration?: Configuratio
             // authentication apikey required
             await setApiKeyToObject(localVarHeaderParameter, "X-ElasticEmail-ApiKey", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
@@ -270,8 +267,8 @@ export const EmailsApiAxiosParamCreator = function (configuration?: Configuratio
          * @throws {RequiredError}
          */
         emailsTransactionalPost: async (emailTransactionalMessageData: EmailTransactionalMessageData, idempotencyKey?: string | RawAxiosRequestConfig, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // HAND-WRITTEN (4.4.0 back-compat, keep on regeneration): accept the pre-4.4.0
-            // call shape (payload, options), where the request options came right after the payload.
+            // ELASTICEMAIL CHANGE: accept the pre-4.4.0 call shape (payload, options), where the request
+            // options came right after the payload.
             if (idempotencyKey !== null && typeof idempotencyKey === 'object') {
                 options = idempotencyKey;
                 idempotencyKey = undefined;
@@ -293,9 +290,8 @@ export const EmailsApiAxiosParamCreator = function (configuration?: Configuratio
             // authentication apikey required
             await setApiKeyToObject(localVarHeaderParameter, "X-ElasticEmail-ApiKey", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             if (idempotencyKey != null) {
                 localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
@@ -315,7 +311,6 @@ export const EmailsApiAxiosParamCreator = function (configuration?: Configuratio
 
 /**
  * EmailsApi - functional programming interface
- * @export
  */
 export const EmailsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = EmailsApiAxiosParamCreator(configuration)
@@ -403,7 +398,6 @@ export const EmailsApiFp = function(configuration?: Configuration) {
 
 /**
  * EmailsApi - factory interface
- * @export
  */
 export const EmailsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = EmailsApiFp(configuration)
@@ -476,8 +470,6 @@ export const EmailsApiFactory = function (configuration?: Configuration, basePat
 
 /**
  * EmailsApi - interface
- * @export
- * @interface EmailsApi
  */
 export interface EmailsApiInterface {
     /**
@@ -486,7 +478,6 @@ export interface EmailsApiInterface {
      * @param {string} msgid Message identifier
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmailsApiInterface
      */
     emailsByMsgidViewGet(msgid: string, options?: RawAxiosRequestConfig): AxiosPromise<EmailData>;
 
@@ -506,7 +497,6 @@ export interface EmailsApiInterface {
      * @param {boolean} [showMessageIDs] Include all MessageIDs for this transaction
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmailsApiInterface
      */
     emailsByTransactionidStatusGet(transactionid: string, showFailed?: boolean, showSent?: boolean, showDelivered?: boolean, showPending?: boolean, showOpened?: boolean, showClicked?: boolean, showAbuse?: boolean, showUnsubscribed?: boolean, showErrors?: boolean, showMessageIDs?: boolean, options?: RawAxiosRequestConfig): AxiosPromise<EmailJobStatus>;
 
@@ -517,10 +507,8 @@ export interface EmailsApiInterface {
      * @param {string} [idempotencyKey] Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmailsApiInterface
      */
     emailsMergefilePost(mergeEmailPayload: MergeEmailPayload, idempotencyKey?: string, options?: RawAxiosRequestConfig): AxiosPromise<EmailSend>;
-    // HAND-WRITTEN (4.4.0 back-compat, keep on regeneration): pre-4.4.0 signature without the idempotency key.
     emailsMergefilePost(mergeEmailPayload: MergeEmailPayload, options?: RawAxiosRequestConfig): AxiosPromise<EmailSend>;
 
     /**
@@ -530,10 +518,8 @@ export interface EmailsApiInterface {
      * @param {string} [idempotencyKey] Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmailsApiInterface
      */
     emailsPost(emailMessageData: EmailMessageData, idempotencyKey?: string, options?: RawAxiosRequestConfig): AxiosPromise<EmailSend>;
-    // HAND-WRITTEN (4.4.0 back-compat, keep on regeneration): pre-4.4.0 signature without the idempotency key.
     emailsPost(emailMessageData: EmailMessageData, options?: RawAxiosRequestConfig): AxiosPromise<EmailSend>;
 
     /**
@@ -543,19 +529,14 @@ export interface EmailsApiInterface {
      * @param {string} [idempotencyKey] Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmailsApiInterface
      */
     emailsTransactionalPost(emailTransactionalMessageData: EmailTransactionalMessageData, idempotencyKey?: string, options?: RawAxiosRequestConfig): AxiosPromise<EmailSend>;
-    // HAND-WRITTEN (4.4.0 back-compat, keep on regeneration): pre-4.4.0 signature without the idempotency key.
     emailsTransactionalPost(emailTransactionalMessageData: EmailTransactionalMessageData, options?: RawAxiosRequestConfig): AxiosPromise<EmailSend>;
 
 }
 
 /**
  * EmailsApi - object-oriented interface
- * @export
- * @class EmailsApi
- * @extends {BaseAPI}
  */
 export class EmailsApi extends BaseAPI implements EmailsApiInterface {
     /**
@@ -564,7 +545,6 @@ export class EmailsApi extends BaseAPI implements EmailsApiInterface {
      * @param {string} msgid Message identifier
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmailsApi
      */
     public emailsByMsgidViewGet(msgid: string, options?: RawAxiosRequestConfig) {
         return EmailsApiFp(this.configuration).emailsByMsgidViewGet(msgid, options).then((request) => request(this.axios, this.basePath));
@@ -586,7 +566,6 @@ export class EmailsApi extends BaseAPI implements EmailsApiInterface {
      * @param {boolean} [showMessageIDs] Include all MessageIDs for this transaction
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmailsApi
      */
     public emailsByTransactionidStatusGet(transactionid: string, showFailed?: boolean, showSent?: boolean, showDelivered?: boolean, showPending?: boolean, showOpened?: boolean, showClicked?: boolean, showAbuse?: boolean, showUnsubscribed?: boolean, showErrors?: boolean, showMessageIDs?: boolean, options?: RawAxiosRequestConfig) {
         return EmailsApiFp(this.configuration).emailsByTransactionidStatusGet(transactionid, showFailed, showSent, showDelivered, showPending, showOpened, showClicked, showAbuse, showUnsubscribed, showErrors, showMessageIDs, options).then((request) => request(this.axios, this.basePath));
@@ -599,10 +578,8 @@ export class EmailsApi extends BaseAPI implements EmailsApiInterface {
      * @param {string} [idempotencyKey] Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmailsApi
      */
     public emailsMergefilePost(mergeEmailPayload: MergeEmailPayload, idempotencyKey?: string, options?: RawAxiosRequestConfig): AxiosPromise<EmailSend>;
-    // HAND-WRITTEN (4.4.0 back-compat, keep on regeneration): pre-4.4.0 signature without the idempotency key.
     public emailsMergefilePost(mergeEmailPayload: MergeEmailPayload, options?: RawAxiosRequestConfig): AxiosPromise<EmailSend>;
     public emailsMergefilePost(mergeEmailPayload: MergeEmailPayload, idempotencyKey?: string | RawAxiosRequestConfig, options?: RawAxiosRequestConfig) {
         return EmailsApiFp(this.configuration).emailsMergefilePost(mergeEmailPayload, idempotencyKey, options).then((request) => request(this.axios, this.basePath));
@@ -615,10 +592,8 @@ export class EmailsApi extends BaseAPI implements EmailsApiInterface {
      * @param {string} [idempotencyKey] Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmailsApi
      */
     public emailsPost(emailMessageData: EmailMessageData, idempotencyKey?: string, options?: RawAxiosRequestConfig): AxiosPromise<EmailSend>;
-    // HAND-WRITTEN (4.4.0 back-compat, keep on regeneration): pre-4.4.0 signature without the idempotency key.
     public emailsPost(emailMessageData: EmailMessageData, options?: RawAxiosRequestConfig): AxiosPromise<EmailSend>;
     public emailsPost(emailMessageData: EmailMessageData, idempotencyKey?: string | RawAxiosRequestConfig, options?: RawAxiosRequestConfig) {
         return EmailsApiFp(this.configuration).emailsPost(emailMessageData, idempotencyKey, options).then((request) => request(this.axios, this.basePath));
@@ -631,10 +606,8 @@ export class EmailsApi extends BaseAPI implements EmailsApiInterface {
      * @param {string} [idempotencyKey] Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof EmailsApi
      */
     public emailsTransactionalPost(emailTransactionalMessageData: EmailTransactionalMessageData, idempotencyKey?: string, options?: RawAxiosRequestConfig): AxiosPromise<EmailSend>;
-    // HAND-WRITTEN (4.4.0 back-compat, keep on regeneration): pre-4.4.0 signature without the idempotency key.
     public emailsTransactionalPost(emailTransactionalMessageData: EmailTransactionalMessageData, options?: RawAxiosRequestConfig): AxiosPromise<EmailSend>;
     public emailsTransactionalPost(emailTransactionalMessageData: EmailTransactionalMessageData, idempotencyKey?: string | RawAxiosRequestConfig, options?: RawAxiosRequestConfig) {
         return EmailsApiFp(this.configuration).emailsTransactionalPost(emailTransactionalMessageData, idempotencyKey, options).then((request) => request(this.axios, this.basePath));
