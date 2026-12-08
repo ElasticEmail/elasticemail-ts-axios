@@ -14,11 +14,6 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const LogJobStatus = {
     All: 'All',
@@ -30,7 +25,7 @@ export const LogJobStatus = {
     Opened: 'Opened',
     Clicked: 'Clicked',
     Unsubscribed: 'Unsubscribed',
-    AbuseReport: 'AbuseReport'
+    AbuseReport: 'AbuseReport',
 } as const;
 
 export type LogJobStatus = typeof LogJobStatus[keyof typeof LogJobStatus];

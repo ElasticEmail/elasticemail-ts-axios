@@ -14,11 +14,6 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const CampaignStatus = {
     Deleted: 'Deleted',
@@ -28,7 +23,7 @@ export const CampaignStatus = {
     Completed: 'Completed',
     Paused: 'Paused',
     Cancelled: 'Cancelled',
-    Draft: 'Draft'
+    Draft: 'Draft',
 } as const;
 
 export type CampaignStatus = typeof CampaignStatus[keyof typeof CampaignStatus];

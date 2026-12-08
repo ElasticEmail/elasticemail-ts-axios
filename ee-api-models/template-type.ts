@@ -14,11 +14,6 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const TemplateType = {
     RawHtml: 'RawHTML',
@@ -33,7 +28,7 @@ export const TemplateType = {
     LandingPagePaymentConfirmationTemplate: 'LandingPagePaymentConfirmationTemplate',
     LandingPageNewsletterProductTemplate: 'LandingPageNewsletterProductTemplate',
     LandingPageNewsletterPaymentConfirmationTemplate: 'LandingPageNewsletterPaymentConfirmationTemplate',
-    NewsletterSubscriptionCancellationTemplate: 'NewsletterSubscriptionCancellationTemplate'
+    NewsletterSubscriptionCancellationTemplate: 'NewsletterSubscriptionCancellationTemplate',
 } as const;
 
 export type TemplateType = typeof TemplateType[keyof typeof TemplateType];

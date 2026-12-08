@@ -14,18 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const VerificationStatus = {
     Processing: 'Processing',
     Ready: 'Ready',
     Expired: 'Expired',
     Verified: 'Verified',
-    Error: 'Error'
+    Error: 'Error',
 } as const;
 
 export type VerificationStatus = typeof VerificationStatus[keyof typeof VerificationStatus];

@@ -14,6 +14,8 @@
 
 
 
+export * from './ee-api/account-api';
+export * from './ee-api/accounts-api';
 export * from './ee-api/campaigns-api';
 export * from './ee-api/contacts-api';
 export * from './ee-api/domains-api';

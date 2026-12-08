@@ -14,11 +14,6 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const AccessLevel = {
     None: 'None',
@@ -81,7 +76,7 @@ export const AccessLevel = {
     ViewHtmlEditor: 'ViewHTMLEditor',
     ModifyAccessTokens: 'ModifyAccessTokens',
     ViewPaidNewsletters: 'ViewPaidNewsletters',
-    ModifyPaidNewsletters: 'ModifyPaidNewsletters'
+    ModifyPaidNewsletters: 'ModifyPaidNewsletters',
 } as const;
 
 export type AccessLevel = typeof AccessLevel[keyof typeof AccessLevel];

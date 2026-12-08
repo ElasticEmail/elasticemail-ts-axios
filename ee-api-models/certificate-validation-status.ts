@@ -14,18 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const CertificateValidationStatus = {
     ErrorOccured: 'ErrorOccured',
     CertNotSet: 'CertNotSet',
     Valid: 'Valid',
     NotValid: 'NotValid',
-    InProgress: 'InProgress'
+    InProgress: 'InProgress',
 } as const;
 
 export type CertificateValidationStatus = typeof CertificateValidationStatus[keyof typeof CertificateValidationStatus];

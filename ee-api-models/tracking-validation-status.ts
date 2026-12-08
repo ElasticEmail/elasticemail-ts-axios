@@ -16,15 +16,13 @@
 
 /**
  * Status of ValidDomain to determine how often tracking validation should be performed.
- * @export
- * @enum {string}
  */
 
 export const TrackingValidationStatus = {
     Validated: 'Validated',
     NotValidated: 'NotValidated',
     Invalid: 'Invalid',
-    Broken: 'Broken'
+    Broken: 'Broken',
 } as const;
 
 export type TrackingValidationStatus = typeof TrackingValidationStatus[keyof typeof TrackingValidationStatus];

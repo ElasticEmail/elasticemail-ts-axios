@@ -16,13 +16,11 @@
 
 /**
  * Visibility of a template
- * @export
- * @enum {string}
  */
 
 export const TemplateScope = {
     Personal: 'Personal',
-    Global: 'Global'
+    Global: 'Global',
 } as const;
 
 export type TemplateScope = typeof TemplateScope[keyof typeof TemplateScope];

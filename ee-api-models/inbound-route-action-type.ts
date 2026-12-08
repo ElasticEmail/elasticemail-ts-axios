@@ -14,16 +14,11 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const InboundRouteActionType = {
     ForwardToEmail: 'ForwardToEmail',
     NotifyViaHttp: 'NotifyViaHttp',
-    Stop: 'Stop'
+    Stop: 'Stop',
 } as const;
 
 export type InboundRouteActionType = typeof InboundRouteActionType[keyof typeof InboundRouteActionType];

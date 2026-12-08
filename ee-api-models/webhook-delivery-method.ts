@@ -16,13 +16,11 @@
 
 /**
  * How notifications are sent
- * @export
- * @enum {string}
  */
 
 export const WebhookDeliveryMethod = {
     Get: 'Get',
-    PostJson: 'PostJson'
+    PostJson: 'PostJson',
 } as const;
 
 export type WebhookDeliveryMethod = typeof WebhookDeliveryMethod[keyof typeof WebhookDeliveryMethod];

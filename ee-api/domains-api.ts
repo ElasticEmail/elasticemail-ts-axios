@@ -18,7 +18,7 @@ import type { AxiosPromise, AxiosInstance, RawAxiosRequestConfig } from 'axios';
 import globalAxios from 'axios';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction, replaceWithSerializableTypeIfNeeded } from '../common';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
@@ -31,7 +31,6 @@ import type { DomainPayload } from '../ee-api-models';
 import type { DomainUpdatePayload } from '../ee-api-models';
 /**
  * DomainsApi - axios parameter creator
- * @export
  */
 export const DomainsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
@@ -46,7 +45,7 @@ export const DomainsApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'domain' is not null or undefined
             assertParamExists('domainsByDomainDelete', 'domain', domain)
             const localVarPath = `/domains/{domain}`
-                .replace(`{${"domain"}}`, encodeURIComponent(String(domain)));
+                .replace('{domain}', encodeURIComponent(String(domain)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -62,7 +61,6 @@ export const DomainsApiAxiosParamCreator = function (configuration?: Configurati
             await setApiKeyToObject(localVarHeaderParameter, "X-ElasticEmail-ApiKey", configuration)
 
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -83,7 +81,7 @@ export const DomainsApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'domain' is not null or undefined
             assertParamExists('domainsByDomainGet', 'domain', domain)
             const localVarPath = `/domains/{domain}`
-                .replace(`{${"domain"}}`, encodeURIComponent(String(domain)));
+                .replace('{domain}', encodeURIComponent(String(domain)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -98,8 +96,8 @@ export const DomainsApiAxiosParamCreator = function (configuration?: Configurati
             // authentication apikey required
             await setApiKeyToObject(localVarHeaderParameter, "X-ElasticEmail-ApiKey", configuration)
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -123,7 +121,7 @@ export const DomainsApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'domainUpdatePayload' is not null or undefined
             assertParamExists('domainsByDomainPut', 'domainUpdatePayload', domainUpdatePayload)
             const localVarPath = `/domains/{domain}`
-                .replace(`{${"domain"}}`, encodeURIComponent(String(domain)));
+                .replace('{domain}', encodeURIComponent(String(domain)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -138,9 +136,8 @@ export const DomainsApiAxiosParamCreator = function (configuration?: Configurati
             // authentication apikey required
             await setApiKeyToObject(localVarHeaderParameter, "X-ElasticEmail-ApiKey", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -163,7 +160,7 @@ export const DomainsApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'domain' is not null or undefined
             assertParamExists('domainsByDomainRestrictedGet', 'domain', domain)
             const localVarPath = `/domains/{domain}/restricted`
-                .replace(`{${"domain"}}`, encodeURIComponent(String(domain)));
+                .replace('{domain}', encodeURIComponent(String(domain)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -178,8 +175,8 @@ export const DomainsApiAxiosParamCreator = function (configuration?: Configurati
             // authentication apikey required
             await setApiKeyToObject(localVarHeaderParameter, "X-ElasticEmail-ApiKey", configuration)
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -203,7 +200,7 @@ export const DomainsApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'body' is not null or undefined
             assertParamExists('domainsByDomainVerificationPut', 'body', body)
             const localVarPath = `/domains/{domain}/verification`
-                .replace(`{${"domain"}}`, encodeURIComponent(String(domain)));
+                .replace('{domain}', encodeURIComponent(String(domain)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -218,9 +215,8 @@ export const DomainsApiAxiosParamCreator = function (configuration?: Configurati
             // authentication apikey required
             await setApiKeyToObject(localVarHeaderParameter, "X-ElasticEmail-ApiKey", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -243,7 +239,7 @@ export const DomainsApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'email' is not null or undefined
             assertParamExists('domainsByEmailDefaultPatch', 'email', email)
             const localVarPath = `/domains/{email}/default`
-                .replace(`{${"email"}}`, encodeURIComponent(String(email)));
+                .replace('{email}', encodeURIComponent(String(email)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -258,8 +254,8 @@ export const DomainsApiAxiosParamCreator = function (configuration?: Configurati
             // authentication apikey required
             await setApiKeyToObject(localVarHeaderParameter, "X-ElasticEmail-ApiKey", configuration)
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -291,8 +287,8 @@ export const DomainsApiAxiosParamCreator = function (configuration?: Configurati
             // authentication apikey required
             await setApiKeyToObject(localVarHeaderParameter, "X-ElasticEmail-ApiKey", configuration)
 
+            localVarHeaderParameter['Accept'] = 'application/json';
 
-    
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -327,9 +323,8 @@ export const DomainsApiAxiosParamCreator = function (configuration?: Configurati
             // authentication apikey required
             await setApiKeyToObject(localVarHeaderParameter, "X-ElasticEmail-ApiKey", configuration)
 
-
-    
             localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -346,7 +341,6 @@ export const DomainsApiAxiosParamCreator = function (configuration?: Configurati
 
 /**
  * DomainsApi - functional programming interface
- * @export
  */
 export const DomainsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = DomainsApiAxiosParamCreator(configuration)
@@ -461,7 +455,6 @@ export const DomainsApiFp = function(configuration?: Configuration) {
 
 /**
  * DomainsApi - factory interface
- * @export
  */
 export const DomainsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = DomainsApiFp(configuration)
@@ -552,8 +545,6 @@ export const DomainsApiFactory = function (configuration?: Configuration, basePa
 
 /**
  * DomainsApi - interface
- * @export
- * @interface DomainsApi
  */
 export interface DomainsApiInterface {
     /**
@@ -562,7 +553,6 @@ export interface DomainsApiInterface {
      * @param {string} domain Name of the given domain
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof DomainsApiInterface
      */
     domainsByDomainDelete(domain: string, options?: RawAxiosRequestConfig): AxiosPromise<void>;
 
@@ -572,7 +562,6 @@ export interface DomainsApiInterface {
      * @param {string} domain Name of the given domain
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof DomainsApiInterface
      */
     domainsByDomainGet(domain: string, options?: RawAxiosRequestConfig): AxiosPromise<DomainData>;
 
@@ -583,7 +572,6 @@ export interface DomainsApiInterface {
      * @param {DomainUpdatePayload} domainUpdatePayload Updated Domain resource
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof DomainsApiInterface
      */
     domainsByDomainPut(domain: string, domainUpdatePayload: DomainUpdatePayload, options?: RawAxiosRequestConfig): AxiosPromise<DomainDetail>;
 
@@ -593,7 +581,6 @@ export interface DomainsApiInterface {
      * @param {string} domain Name of the given domain
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof DomainsApiInterface
      */
     domainsByDomainRestrictedGet(domain: string, options?: RawAxiosRequestConfig): AxiosPromise<boolean>;
 
@@ -604,7 +591,6 @@ export interface DomainsApiInterface {
      * @param {string} body Tracking type used in the Tracking verification
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof DomainsApiInterface
      */
     domainsByDomainVerificationPut(domain: string, body: string, options?: RawAxiosRequestConfig): AxiosPromise<DomainData>;
 
@@ -614,7 +600,6 @@ export interface DomainsApiInterface {
      * @param {string} email Default email sender, example: mail@yourdomain.com
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof DomainsApiInterface
      */
     domainsByEmailDefaultPatch(email: string, options?: RawAxiosRequestConfig): AxiosPromise<DomainDetail>;
 
@@ -623,7 +608,6 @@ export interface DomainsApiInterface {
      * @summary Load Domains
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof DomainsApiInterface
      */
     domainsGet(options?: RawAxiosRequestConfig): AxiosPromise<Array<DomainDetail>>;
 
@@ -633,7 +617,6 @@ export interface DomainsApiInterface {
      * @param {DomainPayload} domainPayload Domain to add
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof DomainsApiInterface
      */
     domainsPost(domainPayload: DomainPayload, options?: RawAxiosRequestConfig): AxiosPromise<DomainDetail>;
 
@@ -641,9 +624,6 @@ export interface DomainsApiInterface {
 
 /**
  * DomainsApi - object-oriented interface
- * @export
- * @class DomainsApi
- * @extends {BaseAPI}
  */
 export class DomainsApi extends BaseAPI implements DomainsApiInterface {
     /**
@@ -652,7 +632,6 @@ export class DomainsApi extends BaseAPI implements DomainsApiInterface {
      * @param {string} domain Name of the given domain
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof DomainsApi
      */
     public domainsByDomainDelete(domain: string, options?: RawAxiosRequestConfig) {
         return DomainsApiFp(this.configuration).domainsByDomainDelete(domain, options).then((request) => request(this.axios, this.basePath));
@@ -664,7 +643,6 @@ export class DomainsApi extends BaseAPI implements DomainsApiInterface {
      * @param {string} domain Name of the given domain
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof DomainsApi
      */
     public domainsByDomainGet(domain: string, options?: RawAxiosRequestConfig) {
         return DomainsApiFp(this.configuration).domainsByDomainGet(domain, options).then((request) => request(this.axios, this.basePath));
@@ -677,7 +655,6 @@ export class DomainsApi extends BaseAPI implements DomainsApiInterface {
      * @param {DomainUpdatePayload} domainUpdatePayload Updated Domain resource
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof DomainsApi
      */
     public domainsByDomainPut(domain: string, domainUpdatePayload: DomainUpdatePayload, options?: RawAxiosRequestConfig) {
         return DomainsApiFp(this.configuration).domainsByDomainPut(domain, domainUpdatePayload, options).then((request) => request(this.axios, this.basePath));
@@ -689,7 +666,6 @@ export class DomainsApi extends BaseAPI implements DomainsApiInterface {
      * @param {string} domain Name of the given domain
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof DomainsApi
      */
     public domainsByDomainRestrictedGet(domain: string, options?: RawAxiosRequestConfig) {
         return DomainsApiFp(this.configuration).domainsByDomainRestrictedGet(domain, options).then((request) => request(this.axios, this.basePath));
@@ -702,7 +678,6 @@ export class DomainsApi extends BaseAPI implements DomainsApiInterface {
      * @param {string} body Tracking type used in the Tracking verification
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof DomainsApi
      */
     public domainsByDomainVerificationPut(domain: string, body: string, options?: RawAxiosRequestConfig) {
         return DomainsApiFp(this.configuration).domainsByDomainVerificationPut(domain, body, options).then((request) => request(this.axios, this.basePath));
@@ -714,7 +689,6 @@ export class DomainsApi extends BaseAPI implements DomainsApiInterface {
      * @param {string} email Default email sender, example: mail@yourdomain.com
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof DomainsApi
      */
     public domainsByEmailDefaultPatch(email: string, options?: RawAxiosRequestConfig) {
         return DomainsApiFp(this.configuration).domainsByEmailDefaultPatch(email, options).then((request) => request(this.axios, this.basePath));
@@ -725,7 +699,6 @@ export class DomainsApi extends BaseAPI implements DomainsApiInterface {
      * @summary Load Domains
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof DomainsApi
      */
     public domainsGet(options?: RawAxiosRequestConfig) {
         return DomainsApiFp(this.configuration).domainsGet(options).then((request) => request(this.axios, this.basePath));
@@ -737,7 +710,6 @@ export class DomainsApi extends BaseAPI implements DomainsApiInterface {
      * @param {DomainPayload} domainPayload Domain to add
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof DomainsApi
      */
     public domainsPost(domainPayload: DomainPayload, options?: RawAxiosRequestConfig) {
         return DomainsApiFp(this.configuration).domainsPost(domainPayload, options).then((request) => request(this.axios, this.basePath));

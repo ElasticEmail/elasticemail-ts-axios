@@ -14,15 +14,10 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const EventsOrderBy = {
     DateDescending: 'DateDescending',
-    DateAscending: 'DateAscending'
+    DateAscending: 'DateAscending',
 } as const;
 
 export type EventsOrderBy = typeof EventsOrderBy[keyof typeof EventsOrderBy];

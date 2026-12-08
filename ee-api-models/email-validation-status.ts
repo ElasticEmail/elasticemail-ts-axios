@@ -14,18 +14,13 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const EmailValidationStatus = {
     None: 'None',
     Valid: 'Valid',
     Unknown: 'Unknown',
     Risky: 'Risky',
-    Invalid: 'Invalid'
+    Invalid: 'Invalid',
 } as const;
 
 export type EmailValidationStatus = typeof EmailValidationStatus[keyof typeof EmailValidationStatus];

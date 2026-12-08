@@ -16,8 +16,6 @@
 
 /**
  * Encoding type for the email headers
- * @export
- * @enum {string}
  */
 
 export const EncodingType = {
@@ -27,7 +25,7 @@ export const EncodingType = {
     Raw8bit: 'Raw8bit',
     QuotedPrintable: 'QuotedPrintable',
     Base64: 'Base64',
-    Uue: 'Uue'
+    Uue: 'Uue',
 } as const;
 
 export type EncodingType = typeof EncodingType[keyof typeof EncodingType];

@@ -14,15 +14,10 @@
 
 
 
-/**
- * 
- * @export
- * @enum {string}
- */
 
 export const InboundRouteFilterType = {
     EmailAddress: 'EmailAddress',
-    Subject: 'Subject'
+    Subject: 'Subject',
 } as const;
 
 export type InboundRouteFilterType = typeof InboundRouteFilterType[keyof typeof InboundRouteFilterType];

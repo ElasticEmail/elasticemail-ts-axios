@@ -16,15 +16,13 @@
 
 /**
  * Current status of the export.
- * @export
- * @enum {string}
  */
 
 export const ExportStatus = {
     Error: 'Error',
     Loading: 'Loading',
     Ready: 'Ready',
-    Expired: 'Expired'
+    Expired: 'Expired',
 } as const;
 
 export type ExportStatus = typeof ExportStatus[keyof typeof ExportStatus];

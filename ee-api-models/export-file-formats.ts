@@ -16,14 +16,12 @@
 
 /**
  * Format of the exported file.
- * @export
- * @enum {string}
  */
 
 export const ExportFileFormats = {
     Csv: 'Csv',
     Xml: 'Xml',
-    Json: 'Json'
+    Json: 'Json',
 } as const;
 
 export type ExportFileFormats = typeof ExportFileFormats[keyof typeof ExportFileFormats];

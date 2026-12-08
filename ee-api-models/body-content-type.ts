@@ -16,15 +16,13 @@
 
 /**
  * Type of body part
- * @export
- * @enum {string}
  */
 
 export const BodyContentType = {
     Html: 'HTML',
     PlainText: 'PlainText',
     Amp: 'AMP',
-    Css: 'CSS'
+    Css: 'CSS',
 } as const;
 
 export type BodyContentType = typeof BodyContentType[keyof typeof BodyContentType];
