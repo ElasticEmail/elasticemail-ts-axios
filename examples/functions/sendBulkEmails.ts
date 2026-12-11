@@ -1,6 +1,6 @@
 /* Initialization */
 import { randomUUID } from 'node:crypto';
-import { Configuration, EmailsApi, EmailMessageData } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, EmailsApi, type EmailMessageData } from '@elasticemail/elasticemail-client-ts-axios';
 
 /* Read your API key from the ELASTICEMAIL_API_KEY environment variable */
 

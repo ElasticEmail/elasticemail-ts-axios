@@ -18,7 +18,7 @@ Import `randomUUID`, used to create an idempotency key, and the classes and inte
 
 ```javascript
 import { randomUUID } from 'node:crypto';
-import { Configuration, EmailsApi, EmailMessageData } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, EmailsApi, type EmailMessageData } from '@elasticemail/elasticemail-client-ts-axios';
 ```
 
 Read your API key from the `ELASTICEMAIL_API_KEY` environment variable, stop with a clear message if it isn't set, and create config with it (remember to check a required access level):
@@ -113,7 +113,7 @@ sendBulkEmails(emailMessageData, idempotencyKey);
 ```javascript
 /* Initialization */
 import { randomUUID } from 'node:crypto';
-import { Configuration, EmailsApi, EmailMessageData } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, EmailsApi, type EmailMessageData } from '@elasticemail/elasticemail-client-ts-axios';
 
 /* Read your API key from the ELASTICEMAIL_API_KEY environment variable */
 
@@ -174,5 +174,5 @@ sendBulkEmails(emailMessageData, idempotencyKey)
 Set your API key in the environment, then run the file:
 ```
 export ELASTICEMAIL_API_KEY=...
-npx ts-node snippet.ts
+npx tsx snippet.ts
 ```

@@ -1,5 +1,5 @@
 /* Initialization */
-import { Configuration, CampaignsApi, Campaign } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, CampaignsApi, type Campaign } from '@elasticemail/elasticemail-client-ts-axios';
 
 /* Read your API key from the ELASTICEMAIL_API_KEY environment variable */
 

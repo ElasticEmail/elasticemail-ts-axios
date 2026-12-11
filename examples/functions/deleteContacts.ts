@@ -1,5 +1,5 @@
 /* Initialization */
-import { Configuration, ContactsApi, EmailsPayload } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, ContactsApi, type EmailsPayload } from '@elasticemail/elasticemail-client-ts-axios';
 
 /* Read your API key from the ELASTICEMAIL_API_KEY environment variable */
 

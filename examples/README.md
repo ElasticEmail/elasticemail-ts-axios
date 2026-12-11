@@ -29,7 +29,7 @@ Run
 
 `cd functions`
 
-`npx ts-node snippetFile.ts`
+`npx tsx snippetFile.ts`
 
 ## Snippets
 

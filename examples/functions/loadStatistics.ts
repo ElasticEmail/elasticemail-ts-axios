@@ -21,13 +21,19 @@ const config = new Configuration({
 const statisticsApi = new StatisticsApi(config);
 
 /* dates in YYYY-MM-DDThh:mm:ss format */
-const fromDate = new Date('2015-01-01').toJSON(); // string
-const toDate = new Date('2022-01-01').toJSON(); // string or null
+const fromDate = '2026-11-01T00:00:00'; // string
+const toDate = '2026-11-30T00:00:00'; // string or null, optional
 
 const loadStatistics = (fromDate: string, toDate?: string): void => {
     statisticsApi.statisticsGet(fromDate, toDate).then((response) => {
-        console.log('API called successfully.');
-        console.log(response.data);
+        const stats = response.data;
+        console.log('Statistics from 2026-11-01 to 2026-11-30');
+        console.log(`Recipients: ${stats.Recipients}`);
+        console.log(`Delivered: ${stats.Delivered}`);
+        console.log(`Opened: ${stats.Opened}`);
+        console.log(`Clicked: ${stats.Clicked}`);
+        console.log(`Bounced: ${stats.Bounced}`);
+        console.log(`Unsubscribed: ${stats.Unsubscribed}`);
     }).catch((error) => {
         console.error(error);
     });

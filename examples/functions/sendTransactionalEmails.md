@@ -18,7 +18,7 @@ Import `randomUUID`, used to create an idempotency key, and the classes and inte
 
 ```javascript
 import { randomUUID } from 'node:crypto';
-import { Configuration, EmailsApi, EmailTransactionalMessageData } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, EmailsApi, type EmailTransactionalMessageData } from '@elasticemail/elasticemail-client-ts-axios';
 ```
 
 Read your API key from the `ELASTICEMAIL_API_KEY` environment variable, stop with a clear message if it isn't set, and create config with it (remember to check a required access level):
@@ -87,8 +87,8 @@ In case of error it will display error details, otherwise it will display the `T
 ```javascript
 const sendTransactionalEmails = (emailTransactionalMessageData: EmailTransactionalMessageData, idempotencyKey: string): void => {
   emailsApi.emailsTransactionalPost(emailTransactionalMessageData, idempotencyKey).then((response) => {
-      console.log('API called successfully.');
-      console.log(`TransactionID: ${response.data.TransactionID}, Idempotency-Key: ${idempotencyKey}`);
+      console.log(`Email sent. TransactionID: ${response.data.TransactionID}`);
+      console.log(`Idempotency-Key: ${idempotencyKey}`);
   }).catch((error) => {
       console.error(error);
   });
@@ -107,7 +107,7 @@ sendTransactionalEmails(emailTransactionalMessageData, idempotencyKey);
 ```javascript
 /* Initialization */
 import { randomUUID } from 'node:crypto';
-import { Configuration, EmailsApi, EmailTransactionalMessageData } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, EmailsApi, type EmailTransactionalMessageData } from '@elasticemail/elasticemail-client-ts-axios';
 
 /* Read your API key from the ELASTICEMAIL_API_KEY environment variable */
 
@@ -147,8 +147,8 @@ const emailTransactionalMessageData: EmailTransactionalMessageData = {
 
 const sendTransactionalEmails = (emailTransactionalMessageData: EmailTransactionalMessageData, idempotencyKey: string): void => {
   emailsApi.emailsTransactionalPost(emailTransactionalMessageData, idempotencyKey).then((response) => {
-      console.log('API called successfully.');
-      console.log(`TransactionID: ${response.data.TransactionID}, Idempotency-Key: ${idempotencyKey}`);
+      console.log(`Email sent. TransactionID: ${response.data.TransactionID}`);
+      console.log(`Idempotency-Key: ${idempotencyKey}`);
   }).catch((error) => {
       console.error(error);
   });
@@ -163,5 +163,5 @@ sendTransactionalEmails(emailTransactionalMessageData, idempotencyKey);
 Set your API key in the environment, then run the file:
 ```
 export ELASTICEMAIL_API_KEY=...
-npx ts-node snippet.ts
+npx tsx snippet.ts
 ```
