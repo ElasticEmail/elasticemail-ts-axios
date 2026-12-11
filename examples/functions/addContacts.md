@@ -17,7 +17,7 @@ Put the below code to your file.
 Import classes and interfaces you want to use:
 
 ```javascript
-import { Configuration, ContactsApi, ContactPayload } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, ContactsApi, type ContactPayload } from '@elasticemail/elasticemail-client-ts-axios';
 ```
 
 Read your API key from the `ELASTICEMAIL_API_KEY` environment variable, stop with a clear message if it isn't set, and create config with it (remember to check a required access level):
@@ -89,7 +89,7 @@ addContacts(contacts, listNames);
 
 ```javascript
 /* Initialization */
-import { Configuration, ContactsApi, ContactPayload } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, ContactsApi, type ContactPayload } from '@elasticemail/elasticemail-client-ts-axios';
 
 /* Read your API key from the ELASTICEMAIL_API_KEY environment variable */
 
@@ -135,5 +135,5 @@ addContacts(contacts, listNames)
 Set your API key in the environment, then run the file:
 ```
 export ELASTICEMAIL_API_KEY=...
-npx ts-node snippet.ts
+npx tsx snippet.ts
 ```

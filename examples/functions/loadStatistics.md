@@ -47,18 +47,24 @@ Specify date range from which you want to get a report:
 > Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/statisticsGet
 
 ```javascript
-const fromDate = new Date('2015-01-01').toJSON(); // string
-const toDate = new Date('2022-01-01').toJSON(); // string or null
+const fromDate = '2026-11-01T00:00:00'; // string
+const toDate = '2026-11-30T00:00:00'; // string or null, optional
 ```
 
 Create a function calling `statisticsGet` method from the API to load statistics. You may include console logs called when response comes back.
-In case of error it will display error details, otherwise it will display a success message and chosen details about newly created campaign.
+In case of error it will display error details, otherwise it will display the date range and the main counters.
 
 ```javascript
 const loadStatistics = (fromDate: string, toDate?: string): void => {
     statisticsApi.statisticsGet(fromDate, toDate).then((response) => {
-        console.log('API called successfully.');
-        console.log(response.data);
+        const stats = response.data;
+        console.log('Statistics from 2026-11-01 to 2026-11-30');
+        console.log(`Recipients: ${stats.Recipients}`);
+        console.log(`Delivered: ${stats.Delivered}`);
+        console.log(`Opened: ${stats.Opened}`);
+        console.log(`Clicked: ${stats.Clicked}`);
+        console.log(`Bounced: ${stats.Bounced}`);
+        console.log(`Unsubscribed: ${stats.Unsubscribed}`);
     }).catch((error) => {
         console.error(error);
     });
@@ -93,13 +99,19 @@ const config = new Configuration({
 const statisticsApi = new StatisticsApi(config);
 
 /* dates in YYYY-MM-DDThh:mm:ss format */
-const fromDate = new Date('2015-01-01').toJSON(); // string
-const toDate = new Date('2022-01-01').toJSON(); // string or null
+const fromDate = '2026-11-01T00:00:00'; // string
+const toDate = '2026-11-30T00:00:00'; // string or null, optional
 
 const loadStatistics = (fromDate: string, toDate?: string): void => {
     statisticsApi.statisticsGet(fromDate, toDate).then((response) => {
-        console.log('API called successfully.');
-        console.log(response.data);
+        const stats = response.data;
+        console.log('Statistics from 2026-11-01 to 2026-11-30');
+        console.log(`Recipients: ${stats.Recipients}`);
+        console.log(`Delivered: ${stats.Delivered}`);
+        console.log(`Opened: ${stats.Opened}`);
+        console.log(`Clicked: ${stats.Clicked}`);
+        console.log(`Bounced: ${stats.Bounced}`);
+        console.log(`Unsubscribed: ${stats.Unsubscribed}`);
     }).catch((error) => {
         console.error(error);
     });
@@ -112,5 +124,5 @@ loadStatistics(fromDate, toDate)
 Set your API key in the environment, then run the file:
 ```
 export ELASTICEMAIL_API_KEY=...
-npx ts-node snippet.ts
+npx tsx snippet.ts
 ```

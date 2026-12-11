@@ -2,7 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { Configuration, EmailsApi, EmailTransactionalMessageData } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, EmailsApi, type EmailTransactionalMessageData } from '@elasticemail/elasticemail-client-ts-axios';
 
 /* Read your API key from the ELASTICEMAIL_API_KEY environment variable */
 

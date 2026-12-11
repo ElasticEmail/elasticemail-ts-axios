@@ -17,7 +17,7 @@ Put the below code to your file.
 Import classes and interfaces you want to use:
 
 ```javascript
-import { Configuration, TemplatesApi, TemplatePayload } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, TemplatesApi, type TemplatePayload } from '@elasticemail/elasticemail-client-ts-axios';
 ```
 
 Read your API key from the `ELASTICEMAIL_API_KEY` environment variable, stop with a clear message if it isn't set, and create config with it (remember to check a required access level):
@@ -86,7 +86,7 @@ addTemplate(templatePayload);
 
 ```javascript
 /* Initialization */
-import { Configuration, TemplatesApi, TemplatePayload } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, TemplatesApi, type TemplatePayload } from '@elasticemail/elasticemail-client-ts-axios';
 
 /* Read your API key from the ELASTICEMAIL_API_KEY environment variable */
 
@@ -129,5 +129,5 @@ addTemplate(templatePayload)
 Set your API key in the environment, then run the file:
 ```
 export ELASTICEMAIL_API_KEY=...
-npx ts-node snippet.ts
+npx tsx snippet.ts
 ```

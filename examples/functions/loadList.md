@@ -107,5 +107,5 @@ loadList(listName)
 Set your API key in the environment, then run the file:
 ```
 export ELASTICEMAIL_API_KEY=...
-npx ts-node snippet.ts
+npx tsx snippet.ts
 ```

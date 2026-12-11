@@ -22,7 +22,7 @@ Import the Node.js modules used to read the file and create an idempotency key, 
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { Configuration, EmailsApi, EmailTransactionalMessageData } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, EmailsApi, type EmailTransactionalMessageData } from '@elasticemail/elasticemail-client-ts-axios';
 ```
 
 Read your API key from the `ELASTICEMAIL_API_KEY` environment variable, stop with a clear message if it isn't set, and create config with it (remember to check a required access level):
@@ -130,7 +130,7 @@ sendTransactionalEmailsWithAttachment(emailTransactionalMessageData, idempotency
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { Configuration, EmailsApi, EmailTransactionalMessageData } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, EmailsApi, type EmailTransactionalMessageData } from '@elasticemail/elasticemail-client-ts-axios';
 
 /* Read your API key from the ELASTICEMAIL_API_KEY environment variable */
 
@@ -199,5 +199,5 @@ sendTransactionalEmailsWithAttachment(emailTransactionalMessageData, idempotency
 Set your API key in the environment, then run the file:
 ```
 export ELASTICEMAIL_API_KEY=...
-npx ts-node snippet.ts
+npx tsx snippet.ts
 ```

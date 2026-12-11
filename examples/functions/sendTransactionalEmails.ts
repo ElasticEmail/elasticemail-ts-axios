@@ -1,6 +1,6 @@
 /* Initialization */
 import { randomUUID } from 'node:crypto';
-import { Configuration, EmailsApi, EmailTransactionalMessageData } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, EmailsApi, type EmailTransactionalMessageData } from '@elasticemail/elasticemail-client-ts-axios';
 
 /* Read your API key from the ELASTICEMAIL_API_KEY environment variable */
 
@@ -46,8 +46,8 @@ const emailTransactionalMessageData: EmailTransactionalMessageData = {
 
 const sendTransactionalEmails = (emailTransactionalMessageData: EmailTransactionalMessageData, idempotencyKey: string): void => {
   emailsApi.emailsTransactionalPost(emailTransactionalMessageData, idempotencyKey).then((response) => {
-      console.log('API called successfully.');
-      console.log(`TransactionID: ${response.data.TransactionID}, Idempotency-Key: ${idempotencyKey}`);
+      console.log(`Email sent. TransactionID: ${response.data.TransactionID}`);
+      console.log(`Idempotency-Key: ${idempotencyKey}`);
   }).catch((error) => {
       console.error(error);
   });
