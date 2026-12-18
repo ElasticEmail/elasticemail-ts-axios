@@ -51,7 +51,7 @@ Email
 john@johnsmith.com
 ```
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/contactsImportPost
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/contacts/import-contacts
 
 Create variables with listName and encodingName.
 
@@ -66,16 +66,16 @@ Read the CSV file and wrap it in a `File` (available globally in Node.js 20 and 
 const file = new File([readFileSync(join(__dirname, 'files', 'contacts.csv'))], 'contacts.csv', { type: 'text/csv' });
 ```
 
-Create a function calling `contactsImportPost` method from the API to upload contacts. The third argument, `fileUrl`, is for importing from a URL instead, so pass `undefined` there. You may include console logs called when response comes back.
-In case of error it will display error details, otherwise it will display a success message and the API response.
+Create a function calling `contactsImportPost` method from the API to upload contacts. The file is sent as the whole request body and its name goes in the `Content-Disposition` header, the second argument. To import from a URL instead use `contactsImportFromUrlPost`. You may include console logs called when response comes back.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display a success message and the API response.
 
 ```javascript
 const uploadContacts = (listName: string, encodingName: string, file: File): void => {
-    contactsApi.contactsImportPost(listName, encodingName, undefined, file).then((response) => {
+    contactsApi.contactsImportPost(file, `attachment; filename="${file.name}"`, listName, encodingName).then((response) => {
         console.log('API called successfully.');
-        console.log(response.data);
+        console.log(response.data.data);
     }).catch((error) => {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
     });
 }
 ```
@@ -116,12 +116,13 @@ const encodingName = 'utf-8'; // string
 const file = new File([readFileSync(join(__dirname, 'files', 'contacts.csv'))], 'contacts.csv', { type: 'text/csv' });
 
 const uploadContacts = (listName: string, encodingName: string, file: File): void => {
-    // The third argument, fileUrl, is for importing from a URL instead of a file.
-    contactsApi.contactsImportPost(listName, encodingName, undefined, file).then((response) => {
+    // The file is the whole request body; its name goes in the Content-Disposition header.
+    // To import from a URL instead of a file use contactsImportFromUrlPost.
+    contactsApi.contactsImportPost(file, `attachment; filename="${file.name}"`, listName, encodingName).then((response) => {
         console.log('API called successfully.');
-        console.log(response.data);
+        console.log(response.data.data);
     }).catch((error) => {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
     });
 }
 

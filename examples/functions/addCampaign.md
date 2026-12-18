@@ -17,7 +17,7 @@ Put the below code to your file.
 Import classes and interfaces you want to use:
 
 ```javascript
-import { Configuration, CampaignsApi, type Campaign } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, CampaignsApi, type CampaignToSave } from '@elasticemail/elasticemail-client-ts-axios';
 ```
 
 Read your API key from the `ELASTICEMAIL_API_KEY` environment variable, stop with a clear message if it isn't set, and create config with it (remember to check a required access level):
@@ -46,14 +46,14 @@ Create an example campaign object:
 - Content: define your message details
 - Status: define status in which campaign should be created
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/campaignsPost
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/campaigns/add-campaign
 
 Send will be triggered immediately or postponed, depending on given options. 
 Because we define `Status` as `Draft`, so in this case it will be postponed and campaign will be added to drafts.
 
 
 ```javascript
-const newCampaign: Campaign = {
+const newCampaign: CampaignToSave = {
     Name: 'New campaign',
     Recipients: {
       ListNames: ['my list name'],
@@ -65,20 +65,20 @@ const newCampaign: Campaign = {
       Subject: 'Hello'
     }],
     Status: 'Draft'
-  }; // interface Campaign from '@elasticemail/elasticemail-client-ts-axios'
+  }; // interface CampaignToSave from '@elasticemail/elasticemail-client-ts-axios'
 };
 ```
 
 Create a function calling `campaignsPost` method from the API to create a campaign. You may include console logs called when response comes back.
-In case of error it will display error details, otherwise it will display a success message and chosen details about newly created campaign.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display a success message and chosen details about newly created campaign.
 
 ```javascript
-const addCampaign = (newCampaign: Campaign): void => {
+const addCampaign = (newCampaign: CampaignToSave): void => {
     campaignsApi.campaignsPost(newCampaign).then((response) => {
         console.log('API called successfully.');
-        console.log(response.data);
+        console.log(response.data.data);
     }).catch((error) => {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
     });
 }
 ```
@@ -94,7 +94,7 @@ addCampaign(newCampaign);
 
 ```javascript
 /* Initialization */
-import { Configuration, CampaignsApi, type Campaign } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, CampaignsApi, type CampaignToSave } from '@elasticemail/elasticemail-client-ts-axios';
 
 /* Read your API key from the ELASTICEMAIL_API_KEY environment variable */
 
@@ -110,7 +110,7 @@ const config = new Configuration({
 
 const campaignsApi = new CampaignsApi(config);
 
-const newCampaign: Campaign = {
+const newCampaign: CampaignToSave = {
     Name: 'New campaign',
     Recipients: {
       ListNames: ["my list name"],
@@ -122,14 +122,14 @@ const newCampaign: Campaign = {
       Subject: 'Hello'
     }],
     Status: "Draft"
-}; // interface Campaign from '@elasticemail/elasticemail-client-ts-axios'
+}; // interface CampaignToSave from '@elasticemail/elasticemail-client-ts-axios'
 
-const addCampaign = (newCampaign: Campaign): void => {
+const addCampaign = (newCampaign: CampaignToSave): void => {
   campaignsApi.campaignsPost(newCampaign).then((response) => {
       console.log('API called successfully.');
-      console.log(response.data);
+      console.log(response.data.data);
   }).catch((error) => {
-      console.error(error);
+      console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
   });
 };
 

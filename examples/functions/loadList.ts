@@ -23,11 +23,11 @@ const listsApi = new ListsApi(config);
 const listName = 'Example list' // string
 
 const loadList = (listName: string): void => {
-    listsApi.listsByNameGet(listName).then((response) => {
+    listsApi.listsByListnameGet(listName).then((response) => {
         console.log('API called successfully.');
-        console.log(response.data);
+        console.log(response.data.data);
     }).catch((error) => {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
     });
 };
 

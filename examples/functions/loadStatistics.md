@@ -44,20 +44,20 @@ Specify date range from which you want to get a report:
 - from date
 - to date – optional
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/statisticsGet
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/statistics/load-account-statistics
 
 ```javascript
-const fromDate = '2026-11-01T00:00:00'; // string
-const toDate = '2026-11-30T00:00:00'; // string or null, optional
+const fromDate = '2026-11-01T00:00:00Z'; // string
+const toDate = '2026-11-30T00:00:00Z'; // string or null, optional
 ```
 
 Create a function calling `statisticsGet` method from the API to load statistics. You may include console logs called when response comes back.
-In case of error it will display error details, otherwise it will display the date range and the main counters.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display the date range and the main counters.
 
 ```javascript
 const loadStatistics = (fromDate: string, toDate?: string): void => {
     statisticsApi.statisticsGet(fromDate, toDate).then((response) => {
-        const stats = response.data;
+        const stats = response.data.data;
         console.log('Statistics from 2026-11-01 to 2026-11-30');
         console.log(`Recipients: ${stats.Recipients}`);
         console.log(`Delivered: ${stats.Delivered}`);
@@ -66,7 +66,7 @@ const loadStatistics = (fromDate: string, toDate?: string): void => {
         console.log(`Bounced: ${stats.Bounced}`);
         console.log(`Unsubscribed: ${stats.Unsubscribed}`);
     }).catch((error) => {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
     });
 };
 ```
@@ -98,13 +98,13 @@ const config = new Configuration({
 
 const statisticsApi = new StatisticsApi(config);
 
-/* dates in YYYY-MM-DDThh:mm:ss format */
-const fromDate = '2026-11-01T00:00:00'; // string
-const toDate = '2026-11-30T00:00:00'; // string or null, optional
+/* dates in YYYY-MM-DDThh:mm:ssZ format */
+const fromDate = '2026-11-01T00:00:00Z'; // string
+const toDate = '2026-11-30T00:00:00Z'; // string or null, optional
 
 const loadStatistics = (fromDate: string, toDate?: string): void => {
     statisticsApi.statisticsGet(fromDate, toDate).then((response) => {
-        const stats = response.data;
+        const stats = response.data.data;
         console.log('Statistics from 2026-11-01 to 2026-11-30');
         console.log(`Recipients: ${stats.Recipients}`);
         console.log(`Delivered: ${stats.Delivered}`);
@@ -113,7 +113,7 @@ const loadStatistics = (fromDate: string, toDate?: string): void => {
         console.log(`Bounced: ${stats.Bounced}`);
         console.log(`Unsubscribed: ${stats.Unsubscribed}`);
     }).catch((error) => {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
     });
 };
 

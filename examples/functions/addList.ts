@@ -1,5 +1,5 @@
 /* Initialization */
-import { Configuration, ListsApi, type ListPayload } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, ListsApi, type ListToAdd } from '@elasticemail/elasticemail-client-ts-axios';
 
 /* Read your API key from the ELASTICEMAIL_API_KEY environment variable */
 
@@ -20,19 +20,19 @@ const config = new Configuration({
 
 const listsApi = new ListsApi(config);
 
-const listPayload = {
-    ListName: "New list",
+const listToAdd = {
+    Name: "New list",
     AllowUnsubscribe: true,
-    Emails: ["example@address.com"] // existing emails or empty to add all contacts
-  }; // interface ListPayload from '@elasticemail/elasticemail-client-ts-axios'
+    Emails: ["example@address.com"] // existing emails, or empty for an empty list
+  }; // interface ListToAdd from '@elasticemail/elasticemail-client-ts-axios'
 
-const addList = (listPayload: ListPayload): void => {
-    listsApi.listsPost(listPayload).then((response) => {
+const addList = (listToAdd: ListToAdd): void => {
+    listsApi.listsPost(listToAdd).then((response) => {
         console.log('API called successfully.');
-        console.log(response.data);
+        console.log(response.data.data);
     }).catch((error) => {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
     });
 };
 
-addList(listPayload)
+addList(listToAdd)

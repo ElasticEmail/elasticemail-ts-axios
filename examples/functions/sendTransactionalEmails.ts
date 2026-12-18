@@ -1,6 +1,6 @@
 /* Initialization */
 import { randomUUID } from 'node:crypto';
-import { Configuration, EmailsApi, type EmailTransactionalMessageData } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, EmailsApi, type TransactionalEmail } from '@elasticemail/elasticemail-client-ts-axios';
 
 /* Read your API key from the ELASTICEMAIL_API_KEY environment variable */
 
@@ -22,14 +22,14 @@ const config = new Configuration({
 // README:BEGIN quickstart
 const emailsApi = new EmailsApi(config);
 
-const emailTransactionalMessageData: EmailTransactionalMessageData = {
+const transactionalEmail: TransactionalEmail = {
     Recipients: { 
       To: ["example@address.com"] // maximum 50 recipients
     },
     Content: {
       Body: [
         {
-          ContentType: "HTML",
+          ContentType: "Html",
           Charset: "utf-8",
           Content: "<strong>Example content<strong>"
         },
@@ -42,20 +42,20 @@ const emailTransactionalMessageData: EmailTransactionalMessageData = {
       From: "myemail@address.com",
       Subject: "Example transactional email"
     }
-  }; // interface EmailTransactionalMessageData from '@elasticemail/elasticemail-client-ts-axios'
+  }; // interface TransactionalEmail from '@elasticemail/elasticemail-client-ts-axios'
 
-const sendTransactionalEmails = (emailTransactionalMessageData: EmailTransactionalMessageData, idempotencyKey: string): void => {
-  emailsApi.emailsTransactionalPost(emailTransactionalMessageData, idempotencyKey).then((response) => {
-      console.log(`Email sent. TransactionID: ${response.data.TransactionID}`);
+const sendTransactionalEmails = (transactionalEmail: TransactionalEmail, idempotencyKey: string): void => {
+  emailsApi.emailsTransactionalPost(transactionalEmail, idempotencyKey).then((response) => {
+      console.log(`Email sent. TransactionID: ${response.data.data.TransactionId}`);
       console.log(`Idempotency-Key: ${idempotencyKey}`);
   }).catch((error) => {
-      console.error(error);
+      console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
   });
 };
 
 /* One key per send. Reuse it only to retry this send with the same message. */
 const idempotencyKey = randomUUID();
 
-sendTransactionalEmails(emailTransactionalMessageData, idempotencyKey);
+sendTransactionalEmails(transactionalEmail, idempotencyKey);
 
 // README:END quickstart

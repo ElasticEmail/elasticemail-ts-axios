@@ -22,7 +22,7 @@ Import the Node.js modules used to read the file and create an idempotency key, 
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { Configuration, EmailsApi, type EmailTransactionalMessageData } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, EmailsApi, type TransactionalEmail } from '@elasticemail/elasticemail-client-ts-axios';
 ```
 
 Read your API key from the `ELASTICEMAIL_API_KEY` environment variable, stop with a clear message if it isn't set, and create config with it (remember to check a required access level):
@@ -45,7 +45,7 @@ Create an instance of EmailsApi that will be used to send transactional emails.
 const emailsApi = new EmailsApi(config);
 ```
 
-Load the file you want to attach. The snippet looks for `invoice.pdf` next to your script and stops if it's not there.
+Load the file you want to attach and wrap it in a `File` with the name the recipient will see. The snippet looks for `invoice.pdf` next to your script and stops if it's not there. Files are sent as they are, not base64-encoded.
 
 ```javascript
 const invoicePath = join(__dirname, 'invoice.pdf');
@@ -53,7 +53,7 @@ if (!existsSync(invoicePath)) {
     console.log(`Attachment file not found: ${invoicePath}. Skipping send.`);
     process.exit(0);
 }
-const binData = readFileSync(invoicePath);
+const attachments = [new File([readFileSync(invoicePath)], 'Invoice.pdf', { type: 'application/pdf' })];
 ```
 
 Specify email details:
@@ -62,19 +62,18 @@ Specify email details:
     - body parts
     - from email – it needs to be your validated email address
     - email subject
-    - attachments – file content encoded in base64 and the file name the recipient will see
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/emailsTransactionalPost
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/emails/send-transactional-email-with-attachments
 
 ```javascript
-const emailTransactionalMessageData: EmailTransactionalMessageData = {
+const transactionalEmail: TransactionalEmail = {
     Recipients: { 
       To: ["example@address.com"] // maximum 50 recipients
     },
     Content: {
       Body: [
         {
-          ContentType: "HTML",
+          ContentType: "Html",
           Charset: "utf-8",
           Content: "<strong>Example content<strong>"
         },
@@ -85,13 +84,7 @@ const emailTransactionalMessageData: EmailTransactionalMessageData = {
         }
       ],
       From: "myemail@address.com",
-      Subject: "Example transactional email with attachment",
-      Attachments: [
-        {
-          BinaryContent: binData.toString('base64'),
-          Name: "Invoice.pdf"
-        }
-      ]
+      Subject: "Example transactional email with attachment"
     }
   };
 ```
@@ -102,16 +95,16 @@ Create an idempotency key for this send. If the request times out, retry it with
 const idempotencyKey = randomUUID();
 ```
 
-Create a function calling `emailsTransactionalPost` method from the API to send the email, passing the key as the second argument. You may include console logs called when response comes back.
-In case of error it will display error details, otherwise it will display the `TransactionID` and the idempotency key.
+Create a function calling `emailsTransactionalWithAttachmentsPost` method from the API to send the email, passing the files as the second argument and the key as the third. You may include console logs called when response comes back.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display the `TransactionID` and the idempotency key.
 
 ```javascript
-const sendTransactionalEmailsWithAttachment = (emailTransactionalMessageData: EmailTransactionalMessageData, idempotencyKey: string): void => {
-  emailsApi.emailsTransactionalPost(emailTransactionalMessageData, idempotencyKey).then((response) => {
+const sendTransactionalEmailsWithAttachment = (transactionalEmail: TransactionalEmail, attachments: File[], idempotencyKey: string): void => {
+  emailsApi.emailsTransactionalWithAttachmentsPost(transactionalEmail, attachments, idempotencyKey).then((response) => {
       console.log('API called successfully.');
-      console.log(`TransactionID: ${response.data.TransactionID}, Idempotency-Key: ${idempotencyKey}`);
+      console.log(`TransactionID: ${response.data.data.TransactionId}, Idempotency-Key: ${idempotencyKey}`);
   }).catch((error) => {
-      console.error(error);
+      console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
   });
 };
 ```
@@ -119,7 +112,7 @@ const sendTransactionalEmailsWithAttachment = (emailTransactionalMessageData: Em
 And finally, call `sendTransactionalEmailsWithAttachment` function with proper arguments: 
 
 ```javascript
-sendTransactionalEmailsWithAttachment(emailTransactionalMessageData, idempotencyKey);
+sendTransactionalEmailsWithAttachment(transactionalEmail, attachments, idempotencyKey);
 ```
 
 
@@ -130,7 +123,7 @@ sendTransactionalEmailsWithAttachment(emailTransactionalMessageData, idempotency
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { Configuration, EmailsApi, type EmailTransactionalMessageData } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, EmailsApi, type TransactionalEmail } from '@elasticemail/elasticemail-client-ts-axios';
 
 /* Read your API key from the ELASTICEMAIL_API_KEY environment variable */
 
@@ -151,16 +144,17 @@ if (!existsSync(invoicePath)) {
     console.log(`Attachment file not found: ${invoicePath}. Skipping send.`);
     process.exit(0);
 }
-const binData = readFileSync(invoicePath);
+/* Files are sent as they are, not base64-encoded, under the name given here */
+const attachments = [new File([readFileSync(invoicePath)], 'Invoice.pdf', { type: 'application/pdf' })];
 
-const emailTransactionalMessageData: EmailTransactionalMessageData = {
+const transactionalEmail: TransactionalEmail = {
     Recipients: { 
       To: ["example@address.com"] // maximum 50 recipients
     },
     Content: {
       Body: [
         {
-          ContentType: "HTML",
+          ContentType: "Html",
           Charset: "utf-8",
           Content: "<strong>Example content<strong>"
         },
@@ -171,28 +165,22 @@ const emailTransactionalMessageData: EmailTransactionalMessageData = {
         }
       ],
       From: "myemail@address.com",
-      Subject: "Example transactional email with attachment",
-      Attachments: [
-        {
-          BinaryContent: binData.toString('base64'),
-          Name: "Invoice.pdf"
-        }
-      ]
+      Subject: "Example transactional email with attachment"
     }
   };
 
 const idempotencyKey = randomUUID();
 
-const sendTransactionalEmailsWithAttachment = (emailTransactionalMessageData: EmailTransactionalMessageData, idempotencyKey: string): void => {
-  emailsApi.emailsTransactionalPost(emailTransactionalMessageData, idempotencyKey).then((response) => {
+const sendTransactionalEmailsWithAttachment = (transactionalEmail: TransactionalEmail, attachments: File[], idempotencyKey: string): void => {
+  emailsApi.emailsTransactionalWithAttachmentsPost(transactionalEmail, attachments, idempotencyKey).then((response) => {
       console.log('API called successfully.');
-      console.log(`TransactionID: ${response.data.TransactionID}, Idempotency-Key: ${idempotencyKey}`);
+      console.log(`TransactionID: ${response.data.data.TransactionId}, Idempotency-Key: ${idempotencyKey}`);
   }).catch((error) => {
-      console.error(error);
+      console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
   });
 };
 
-sendTransactionalEmailsWithAttachment(emailTransactionalMessageData, idempotencyKey);
+sendTransactionalEmailsWithAttachment(transactionalEmail, attachments, idempotencyKey);
 ```
 
 ## Run the code

@@ -17,7 +17,7 @@ Put the below code to your file.
 Import classes and interfaces you want to use:
 
 ```javascript
-import { Configuration, TemplatesApi, type TemplatePayload } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, TemplatesApi, type TemplateToSave } from '@elasticemail/elasticemail-client-ts-axios';
 ```
 
 Read your API key from the `ELASTICEMAIL_API_KEY` environment variable, stop with a clear message if it isn't set, and create config with it (remember to check a required access level):
@@ -46,10 +46,10 @@ Create an object with details about new template:
 - Body – content of the template
 - TemplateScope – specify scope, "Personal" template won't be shared, "Global" template can be shared with subaccounts.
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/templatesPost
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/templates/add-template
 
 ```javascript
-const templatePayload: TemplatePayload = {
+const templateToSave: TemplateToSave = {
     Name: 'New template',
     Subject: 'Default subject',
     Body: [{
@@ -58,19 +58,19 @@ const templatePayload: TemplatePayload = {
       Content: '<div>My template</div>'
     }],
     TemplateScope: 'Personal',
-}; // interface TemplatePayload from '@elasticemail/elasticemail-client-ts-axios'
+}; // interface TemplateToSave from '@elasticemail/elasticemail-client-ts-axios'
 ```
 
 Create a function calling `templatesPost` method from the API to add new template. You may include console logs called when response comes back.
-In case of error it will display error details, otherwise it will display a success message and chosen details about newly created campaign.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display a success message and chosen details about newly created campaign.
 
 ```javascript
-const addTemplate = (templatePayload: TemplatePayload): void => {
-    templatesApi.templatesPost(templatePayload).then((response) => {
+const addTemplate = (templateToSave: TemplateToSave): void => {
+    templatesApi.templatesPost(templateToSave).then((response) => {
         console.log('API called successfully.');
-        console.log(response.data);
+        console.log(response.data.data);
     }).catch((error) => {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
     });
 };
 ```
@@ -78,7 +78,7 @@ const addTemplate = (templatePayload: TemplatePayload): void => {
 And finally, call `addTemplate` function with proper arguments: 
 
 ```javascript
-addTemplate(templatePayload);
+addTemplate(templateToSave);
 ```
 
 
@@ -86,7 +86,7 @@ addTemplate(templatePayload);
 
 ```javascript
 /* Initialization */
-import { Configuration, TemplatesApi, type TemplatePayload } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, TemplatesApi, type TemplateToSave } from '@elasticemail/elasticemail-client-ts-axios';
 
 /* Read your API key from the ELASTICEMAIL_API_KEY environment variable */
 
@@ -102,7 +102,7 @@ const config = new Configuration({
 
 const templatesApi = new TemplatesApi(config);
 
-const templatePayload: TemplatePayload = {
+const templateToSave: TemplateToSave = {
     Name: 'New template',
     Subject: 'Default subject',
     Body: [{
@@ -111,18 +111,18 @@ const templatePayload: TemplatePayload = {
       Content: '<div>My template</div>'
     }],
     TemplateScope: 'Personal',
-}; // interface TemplatePayload from '@elasticemail/elasticemail-client-ts-axios'
+}; // interface TemplateToSave from '@elasticemail/elasticemail-client-ts-axios'
 
-const addTemplate = (templatePayload: TemplatePayload): void => {
-    templatesApi.templatesPost(templatePayload).then((response) => {
+const addTemplate = (templateToSave: TemplateToSave): void => {
+    templatesApi.templatesPost(templateToSave).then((response) => {
         console.log('API called successfully.');
-        console.log(response.data);
+        console.log(response.data.data);
     }).catch((error) => {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
     });
 };
 
-addTemplate(templatePayload)
+addTemplate(templateToSave)
 ```
 
 ## Run the code

@@ -1,5 +1,5 @@
 /* Initialization */
-import { Configuration, ContactsApi, type ContactPayload } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, ContactsApi, type ContactToAdd } from '@elasticemail/elasticemail-client-ts-axios';
 
 /* Read your API key from the ELASTICEMAIL_API_KEY environment variable */
 
@@ -17,7 +17,7 @@ const config = new Configuration({
  * Add contacts
  * Example of adding up to 1000 contacts
  * You can pass an array with contact details
- * Specify a list name in options or add to all contacts
+ * Give list names, or none to add the contacts to no list
  */
 
 const contactsApi = new ContactsApi(config);
@@ -32,16 +32,16 @@ const contacts = [{
     FirstName: "Test",
     LastName: "Test"
   }
-]; // interface ContactPayload[] from '@elasticemail/elasticemail-client-ts-axios'
+]; // interface ContactToAdd[] from '@elasticemail/elasticemail-client-ts-axios'
 
 const listNames = ["My list"]; // string[]
 
-const addContacts = (contacts: ContactPayload[], listNames: string[]): void => {
-  contactsApi.contactsPost(contacts, listNames).then((response) => {
+const addContacts = (contacts: ContactToAdd[], listNames: string[]): void => {
+  contactsApi.contactsPost({ Contacts: contacts, ListNames: listNames }).then((response) => {
       console.log('API called successfully.');
-      console.log(response.data);
+      console.log(response.data.data);
   }).catch((error) => {
-      console.error(error);
+      console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
   });
 };
 

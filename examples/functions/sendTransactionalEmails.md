@@ -18,7 +18,7 @@ Import `randomUUID`, used to create an idempotency key, and the classes and inte
 
 ```javascript
 import { randomUUID } from 'node:crypto';
-import { Configuration, EmailsApi, type EmailTransactionalMessageData } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, EmailsApi, type TransactionalEmail } from '@elasticemail/elasticemail-client-ts-axios';
 ```
 
 Read your API key from the `ELASTICEMAIL_API_KEY` environment variable, stop with a clear message if it isn't set, and create config with it (remember to check a required access level):
@@ -48,18 +48,18 @@ Specify email details:
     - from email – it needs to be your validated email address
     - email subject
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/emailsTransactionalPost
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/emails/send-transactional-email
 
 
 ```javascript
-const emailTransactionalMessageData: EmailTransactionalMessageData = {
+const transactionalEmail: TransactionalEmail = {
     Recipients: { 
       To: ["example@address.com"] // maximum 50 recipients
     },
     Content: {
       Body: [
         {
-          ContentType: "HTML",
+          ContentType: "Html",
           Charset: "utf-8",
           Content: "<strong>Example content<strong>"
         },
@@ -72,7 +72,7 @@ const emailTransactionalMessageData: EmailTransactionalMessageData = {
       From: "myemail@address.com",
       Subject: "Example transactional email"
     }
-}; // interface EmailTransactionalMessageData from '@elasticemail/elasticemail-client-ts-axios'
+}; // interface TransactionalEmail from '@elasticemail/elasticemail-client-ts-axios'
 ```
 
 Create an idempotency key for this send. If the request times out, retry it with the same message and the same key, and the email won't be delivered twice.
@@ -82,15 +82,15 @@ const idempotencyKey = randomUUID();
 ```
 
 Create a function calling `emailsTransactionalPost` method from the API to send transactional emails. You may include console logs called when response comes back.
-In case of error it will display error details, otherwise it will display the `TransactionID` and the idempotency key.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display the `TransactionID` and the idempotency key.
 
 ```javascript
-const sendTransactionalEmails = (emailTransactionalMessageData: EmailTransactionalMessageData, idempotencyKey: string): void => {
-  emailsApi.emailsTransactionalPost(emailTransactionalMessageData, idempotencyKey).then((response) => {
-      console.log(`Email sent. TransactionID: ${response.data.TransactionID}`);
+const sendTransactionalEmails = (transactionalEmail: TransactionalEmail, idempotencyKey: string): void => {
+  emailsApi.emailsTransactionalPost(transactionalEmail, idempotencyKey).then((response) => {
+      console.log(`Email sent. TransactionID: ${response.data.data.TransactionId}`);
       console.log(`Idempotency-Key: ${idempotencyKey}`);
   }).catch((error) => {
-      console.error(error);
+      console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
   });
 };
 ```
@@ -98,7 +98,7 @@ const sendTransactionalEmails = (emailTransactionalMessageData: EmailTransaction
 And finally, call `sendTransactionalEmails` function with proper arguments: 
 
 ```javascript
-sendTransactionalEmails(emailTransactionalMessageData, idempotencyKey);
+sendTransactionalEmails(transactionalEmail, idempotencyKey);
 ```
 
 
@@ -107,7 +107,7 @@ sendTransactionalEmails(emailTransactionalMessageData, idempotencyKey);
 ```javascript
 /* Initialization */
 import { randomUUID } from 'node:crypto';
-import { Configuration, EmailsApi, type EmailTransactionalMessageData } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, EmailsApi, type TransactionalEmail } from '@elasticemail/elasticemail-client-ts-axios';
 
 /* Read your API key from the ELASTICEMAIL_API_KEY environment variable */
 
@@ -123,14 +123,14 @@ const config = new Configuration({
 
 const emailsApi = new EmailsApi(config);
 
-const emailTransactionalMessageData: EmailTransactionalMessageData = {
+const transactionalEmail: TransactionalEmail = {
     Recipients: { 
       To: ["example@address.com"] // maximum 50 recipients
     },
     Content: {
       Body: [
         {
-          ContentType: "HTML",
+          ContentType: "Html",
           Charset: "utf-8",
           Content: "<strong>Example content<strong>"
         },
@@ -143,20 +143,20 @@ const emailTransactionalMessageData: EmailTransactionalMessageData = {
       From: "myemail@address.com",
       Subject: "Example transactional email"
     }
-  }; // interface EmailTransactionalMessageData from '@elasticemail/elasticemail-client-ts-axios'
+  }; // interface TransactionalEmail from '@elasticemail/elasticemail-client-ts-axios'
 
-const sendTransactionalEmails = (emailTransactionalMessageData: EmailTransactionalMessageData, idempotencyKey: string): void => {
-  emailsApi.emailsTransactionalPost(emailTransactionalMessageData, idempotencyKey).then((response) => {
-      console.log(`Email sent. TransactionID: ${response.data.TransactionID}`);
+const sendTransactionalEmails = (transactionalEmail: TransactionalEmail, idempotencyKey: string): void => {
+  emailsApi.emailsTransactionalPost(transactionalEmail, idempotencyKey).then((response) => {
+      console.log(`Email sent. TransactionID: ${response.data.data.TransactionId}`);
       console.log(`Idempotency-Key: ${idempotencyKey}`);
   }).catch((error) => {
-      console.error(error);
+      console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
   });
 };
 
 const idempotencyKey = randomUUID();
 
-sendTransactionalEmails(emailTransactionalMessageData, idempotencyKey);
+sendTransactionalEmails(transactionalEmail, idempotencyKey);
 ```
 
 ## Run the code

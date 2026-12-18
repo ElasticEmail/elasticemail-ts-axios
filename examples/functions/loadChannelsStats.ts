@@ -20,15 +20,15 @@ const config = new Configuration({
 
 const statisticsApi = new StatisticsApi(config);
 
-const limit = 0; // number
+const limit = 50; // number, 1 to 1000
 const offset = 0; // number
 
 const loadChannelsStats = (limit: number, offset: number): void => {
     statisticsApi.statisticsChannelsGet(limit, offset).then((response) => {
         console.log('API called successfully.');
-        console.log(response.data);
+        console.log(response.data.data);
     }).catch((error) => {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
     });
 };
 

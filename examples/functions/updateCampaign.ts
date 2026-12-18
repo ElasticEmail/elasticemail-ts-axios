@@ -1,5 +1,5 @@
 /* Initialization */
-import { Configuration, CampaignsApi, type Campaign } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, CampaignsApi, type CampaignToSave } from '@elasticemail/elasticemail-client-ts-axios';
 
 /* Read your API key from the ELASTICEMAIL_API_KEY environment variable */
 
@@ -21,8 +21,8 @@ const config = new Configuration({
 const campaignsApi = new CampaignsApi(config);
 
 const campaignName = 'Example'; // string
-const updatedCampaign: Campaign = {
-    Name: 'Updated example campaign',
+const updatedCampaign: CampaignToSave = {
+    Name: 'Example', // the same as campaignName: API v5 doesn't rename a campaign
     Recipients: {
       ListNames: ["my list name"],
     },
@@ -33,14 +33,14 @@ const updatedCampaign: Campaign = {
       Subject: 'Updated campaign'
     }],
     Status: "Draft"
-}; // interface Campaign from '@elasticemail/elasticemail-client-ts-axios'
+}; // interface CampaignToSave from '@elasticemail/elasticemail-client-ts-axios'
 
-const updateCampaign = (campaignName: string, updatedCampaign: Campaign): void => {
-  campaignsApi.campaignsByNamePut(campaignName, updatedCampaign).then((response) => {
+const updateCampaign = (campaignName: string, updatedCampaign: CampaignToSave): void => {
+  campaignsApi.campaignsByCampaignnamePut(campaignName, updatedCampaign).then((response) => {
       console.log('API called successfully.');
-      console.log(response.data);
+      console.log(response.data.data);
   }).catch((error) => {
-      console.error(error);
+      console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
   });
 };
 

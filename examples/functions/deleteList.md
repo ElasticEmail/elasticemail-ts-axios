@@ -42,22 +42,22 @@ const listsApi = new ListsApi(config);
 
 Specify list name.
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/listsByNameDelete
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/lists/delete-list
 
 ```javascript
 const listName = 'Example list' // string
 ```
 
-Create a function calling `listsByNameDelete` method from the API to delete list. You may include console logs called when response comes back.
-In case of error it will display error details, otherwise it will display a success message and chosen details about newly created campaign.
+Create a function calling `listsByListnameDelete` method from the API to delete list. You may include console logs called when response comes back.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display a success message and chosen details about newly created campaign.
 
 ```javascript
 const deleteList = (listName: string): void => {
-    listsApi.listsByNameDelete(listName).then((response) => {
+    listsApi.listsByListnameDelete(listName).then((response) => {
         console.log('API called successfully.');
-        console.log(response.data);
+        console.log(response.data.data);
     }).catch((error) => {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
     });
 };
 ```
@@ -92,11 +92,11 @@ const listsApi = new ListsApi(config);
 const listName = 'Example list' // string
 
 const deleteList = (listName: string): void => {
-    listsApi.listsByNameDelete(listName).then((response) => {
+    listsApi.listsByListnameDelete(listName).then((response) => {
         console.log('API called successfully.');
-        console.log(response.data);
+        console.log(response.data.data);
     }).catch((error) => {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
     });
 };
 
