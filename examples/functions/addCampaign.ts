@@ -1,5 +1,5 @@
 /* Initialization */
-import { Configuration, CampaignsApi, type Campaign } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, CampaignsApi, type CampaignToSave } from '@elasticemail/elasticemail-client-ts-axios';
 
 /* Read your API key from the ELASTICEMAIL_API_KEY environment variable */
 
@@ -20,7 +20,7 @@ const config = new Configuration({
 
 const campaignsApi = new CampaignsApi(config);
 
-const newCampaign: Campaign = {
+const newCampaign: CampaignToSave = {
     Name: 'New campaign',
     Recipients: {
       ListNames: ["my list name"],
@@ -32,14 +32,14 @@ const newCampaign: Campaign = {
       Subject: 'Hello'
     }],
     Status: "Draft"
-}; // interface Campaign from '@elasticemail/elasticemail-client-ts-axios'
+}; // interface CampaignToSave from '@elasticemail/elasticemail-client-ts-axios'
 
-const addCampaign = (newCampaign: Campaign): void => {
+const addCampaign = (newCampaign: CampaignToSave): void => {
   campaignsApi.campaignsPost(newCampaign).then((response) => {
       console.log('API called successfully.');
-      console.log(response.data);
+      console.log(response.data.data);
   }).catch((error) => {
-      console.error(error);
+      console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
   });
 };
 

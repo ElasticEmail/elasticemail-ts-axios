@@ -42,22 +42,22 @@ const templatesApi = new TemplatesApi(config);
 
 Specify name of template you want to delete.
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/templatesByNameDelete
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/templates/delete-template
 
 ```javascript
 const templateName = 'My template' // string
 ```
 
-Create a function calling `templatesByNameDelete` method from the API to delete existing template. You may include console logs called when response comes back.
-In case of error it will display error details, otherwise it will display a success message and chosen details about newly created campaign.
+Create a function calling `templatesByTemplatenameDelete` method from the API to delete existing template. You may include console logs called when response comes back.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display a success message and chosen details about newly created campaign.
 
 ```javascript
 const deleteTemplate = (templateName: string): void => {
-    templatesApi.templatesByNameDelete(templateName).then((response) => {
+    templatesApi.templatesByTemplatenameDelete(templateName).then((response) => {
         console.log('API called successfully.');
-        console.log(response.data);
+        console.log(response.data.data);
     }).catch((error) => {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
     });
 };
 ```
@@ -92,11 +92,11 @@ const templatesApi = new TemplatesApi(config);
 const templateName = 'Example template'; // string
 
 const deleteTemplate = (templateName: string): void => {
-    templatesApi.templatesByNameDelete(templateName).then((response) => {
+    templatesApi.templatesByTemplatenameDelete(templateName).then((response) => {
         console.log('API called successfully.');
-        console.log(response.data);
+        console.log(response.data.data);
     }).catch((error) => {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
     });
 };
 

@@ -41,28 +41,28 @@ const statisticsApi = new StatisticsApi(config);
 ```
 
 Specify report pagination options:
-- limit – maximum returned items, `limit = 0` means to return everything till the end of the list
+- limit – maximum returned items, from 1 to 1000 (50 when left out)
 - offset – how many items should be skipped from begging
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/statisticsGet
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/statistics/list-channel-statistics
 
 This example will show how to fetch information about your all campaigns.
 
 ```javascript
-const limit = 0; // number
+const limit = 50; // number, 1 to 1000
 const offset = 0; // number
 ```
 
 Create a function calling `statisticsChannelsGet` method from the API to load channels statistics. You may include console logs called when response comes back.
-In case of error it will display error details, otherwise it will display a success message and chosen details about newly created campaign.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display a success message and chosen details about newly created campaign.
 
 ```javascript
 const loadChannelsStats = (limit: number, offset: number): void => {
     statisticsApi.statisticsChannelsGet(limit, offset).then((response) => {
         console.log('API called successfully.');
-        console.log(response.data);
+        console.log(response.data.data);
     }).catch((error) => {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
     });
 };
 ```
@@ -94,15 +94,15 @@ const config = new Configuration({
 
 const statisticsApi = new StatisticsApi(config);
 
-const limit = 0; // number
+const limit = 50; // number, 1 to 1000
 const offset = 0; // number
 
 const loadChannelsStats = (limit: number, offset: number): void => {
     statisticsApi.statisticsChannelsGet(limit, offset).then((response) => {
         console.log('API called successfully.');
-        console.log(response.data);
+        console.log(response.data.data);
     }).catch((error) => {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
     });
 };
 

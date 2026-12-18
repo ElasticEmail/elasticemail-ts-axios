@@ -1,5 +1,5 @@
 /* Initialization */
-import { Configuration, ContactsApi, ExportFileFormats, CompressionFormat } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, ContactsApi, ContactExportFileFormat, ContactExportCompressionFormat } from '@elasticemail/elasticemail-client-ts-axios';
 
 /* Read your API key from the ELASTICEMAIL_API_KEY environment variable */
 
@@ -20,21 +20,20 @@ const config = new Configuration({
 
 const contactsApi = new ContactsApi(config);
 
-/* You can't provide both a rule and list of emails, only one or the other.  */
-const rule = 'exampleFilterRule'; // string or undefined if you want to provide list of emails
-const emails = ['example@example.com']; // string[] or empty Array if you want to provide a rule
+/* To export contacts matching a rule use contactsExportByRulePost, to export all contacts contactsExportAllPost. */
+const emails = ['example@example.com']; // string[], at most 1000
 
-const fileFormat = 'Csv'; // interface ExportFileFormats: 'Csv' || 'Xml' || 'Json'
-const compressionFormat = 'None'; // interface CompressionFormat: 'None || 'Zip
+const fileFormat = 'Csv'; // interface ContactExportFileFormat: 'Csv' || 'Xml' || 'Json'
+const compressionFormat = 'None'; // interface ContactExportCompressionFormat: 'None || 'Zip
 const fileName = 'fileName.csv'; // name of your file including extension in string
 
-const exportContacts = (fileFormat: ExportFileFormats, rule: string, emails: string[], compressionFormat: CompressionFormat, fileName: string): void => {
-    contactsApi.contactsExportPost(fileFormat, rule, emails, compressionFormat, fileName).then((response) => {
+const exportContacts = (emails: string[], fileFormat: ContactExportFileFormat, compressionFormat: ContactExportCompressionFormat, fileName: string): void => {
+    contactsApi.contactsExportPost({ Emails: emails }, fileFormat, compressionFormat, fileName).then((response) => {
         console.log('API called successfully.');
-        console.log(response.data);
+        console.log(response.data.data);
     }).catch((error) => {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
     });
 };
 
-exportContacts(fileFormat, rule, emails, compressionFormat, fileName)
+exportContacts(emails, fileFormat, compressionFormat, fileName)

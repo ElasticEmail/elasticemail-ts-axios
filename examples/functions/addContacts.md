@@ -17,7 +17,7 @@ Put the below code to your file.
 Import classes and interfaces you want to use:
 
 ```javascript
-import { Configuration, ContactsApi, type ContactPayload } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, ContactsApi, type ContactToAdd } from '@elasticemail/elasticemail-client-ts-axios';
 ```
 
 Read your API key from the `ELASTICEMAIL_API_KEY` environment variable, stop with a clear message if it isn't set, and create config with it (remember to check a required access level):
@@ -42,7 +42,7 @@ const contactsApi = new ContactsApi(config);
 
 Create an array with maximum 1000 contacts. Field 'Email' is required.
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/contactsPost
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/contacts/add-contacts
 
 ```javascript
 const contacts = [{
@@ -55,25 +55,25 @@ const contacts = [{
     FirstName: "Test",
     LastName: "Test"
   }
-]; // interface ContactPayload[] from '@elasticemail/elasticemail-client-ts-axios'
+]; // interface ContactToAdd[] from '@elasticemail/elasticemail-client-ts-axios'
 ```
 
-You can pass an existing list names, otherwise contacts will be added to all contacts (if you pass an empty array).
+You can pass an existing list names, otherwise contacts won't be added to any list (if you pass an empty array).
 
 ```javascript
 const listNames = ["My list"]; // string[]
 ```
 
 Create a function calling `contactsPost` method from the API to add contacts. You may include console logs called when response comes back.
-In case of error it will display error details, otherwise it will display a success message and chosen details about newly created campaign.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display a success message and chosen details about newly created campaign.
 
 ```javascript
-const addContacts = (contacts: ContactPayload[], listnames: string[]): void => {
-    contactsApi.contactsPost(contacts, listNames).then((response) => {
+const addContacts = (contacts: ContactToAdd[], listNames: string[]): void => {
+    contactsApi.contactsPost({ Contacts: contacts, ListNames: listNames }).then((response) => {
         console.log('API called successfully.');
-        console.log(response.data);
+        console.log(response.data.data);
     }).catch((error) => {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
     });
 }
 ```
@@ -89,7 +89,7 @@ addContacts(contacts, listNames);
 
 ```javascript
 /* Initialization */
-import { Configuration, ContactsApi, type ContactPayload } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, ContactsApi, type ContactToAdd } from '@elasticemail/elasticemail-client-ts-axios';
 
 /* Read your API key from the ELASTICEMAIL_API_KEY environment variable */
 
@@ -115,16 +115,16 @@ const contacts = [{
     FirstName: "Test",
     LastName: "Test"
   }
-]; // interface ContactPayload[] from '@elasticemail/elasticemail-client-ts-axios'
+]; // interface ContactToAdd[] from '@elasticemail/elasticemail-client-ts-axios'
 
 const listNames = ["My list"]; // string[]
 
-const addContacts = (contacts: ContactPayload[], listNames: string[]): void => {
-  contactsApi.contactsPost(contacts, listNames).then((response) => {
+const addContacts = (contacts: ContactToAdd[], listNames: string[]): void => {
+  contactsApi.contactsPost({ Contacts: contacts, ListNames: listNames }).then((response) => {
       console.log('API called successfully.');
-      console.log(response.data);
+      console.log(response.data.data);
   }).catch((error) => {
-      console.error(error);
+      console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
   });
 };
 

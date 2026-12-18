@@ -43,23 +43,23 @@ const campaignsApi = new CampaignsApi(config);
 
 Specify campaign name.
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/campaignsGet
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/campaigns/load-campaign
 
 
 ```javascript
 const campaignName = "example"; // string
 ```
 
-Create a function calling `campaignsByNameGet` method from the API to load campaign details. You may include console logs called when response comes back.
-In case of error it will display error details, otherwise it will display a success message and chosen details about newly created campaign.
+Create a function calling `campaignsByCampaignnameGet` method from the API to load campaign details. You may include console logs called when response comes back.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display a success message and chosen details about newly created campaign.
 
 ```javascript
 const loadCampaign = (campaignName: string): void => {
-    campaignsApi.campaignsByNameGet(campaignName).then((response) => {
+    campaignsApi.campaignsByCampaignnameGet(campaignName).then((response) => {
         console.log('API called successfully.');
-        console.log(response.data);
+        console.log(response.data.data);
     }).catch((error) => {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
     });
 };
 ```
@@ -94,11 +94,11 @@ const campaignsApi = new CampaignsApi(config);
 const campaignName = "example"; // string
 
 const loadCampaign = (campaignName: string): void => {
-    campaignsApi.campaignsByNameGet(campaignName).then((response) => {
+    campaignsApi.campaignsByCampaignnameGet(campaignName).then((response) => {
         console.log('API called successfully.');
-        console.log(response.data);
+        console.log(response.data.data);
     }).catch((error) => {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
     });
 };
 

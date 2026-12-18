@@ -42,22 +42,22 @@ const contactsApi = new ContactsApi(config);
 
 Specify a contact to delete. To delete many contacts in one call, see [deleteContacts](deleteContacts.md).
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/contactsByEmailDelete
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/contacts/delete-contact
 
 ```javascript
 const contact = 'example@address.com'; // string
 ```
 
 Create a function calling `contactsByEmailDelete` method from the API to remove a contact. You may include console logs called when response comes back.
-In case of error it will display error details, otherwise it will display a success message and chosen details about newly created campaign.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display a success message and chosen details about newly created campaign.
 
 ```javascript
 const deleteContact = (contact: string): void => {
     contactsApi.contactsByEmailDelete(contact).then((response) => {
         console.log('API called successfully.');
-        console.log(response.data);
+        console.log(response.data.data);
     }).catch((error) => {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
     });
 }
 ```
@@ -94,9 +94,9 @@ const contact = 'example@address.com'; // string
 const deleteContact = (contact: string): void => {
     contactsApi.contactsByEmailDelete(contact).then((response) => {
         console.log('API called successfully.');
-        console.log(response.data);
+        console.log(response.data.data);
     }).catch((error) => {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
     });
 };
 

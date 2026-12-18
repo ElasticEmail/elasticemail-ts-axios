@@ -1,5 +1,5 @@
 /* Initialization */
-import { Configuration, TemplatesApi, type TemplatePayload } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, TemplatesApi, type TemplateToSave } from '@elasticemail/elasticemail-client-ts-axios';
 
 /* Read your API key from the ELASTICEMAIL_API_KEY environment variable */
 
@@ -20,7 +20,7 @@ const config = new Configuration({
 
 const templatesApi = new TemplatesApi(config);
 
-const templatePayload: TemplatePayload = {
+const templateToSave: TemplateToSave = {
     Name: 'New template',
     Subject: 'Default subject',
     Body: [{
@@ -29,15 +29,15 @@ const templatePayload: TemplatePayload = {
       Content: '<div>My template</div>'
     }],
     TemplateScope: 'Personal',
-}; // interface TemplatePayload from '@elasticemail/elasticemail-client-ts-axios'
+}; // interface TemplateToSave from '@elasticemail/elasticemail-client-ts-axios'
 
-const addTemplate = (templatePayload: TemplatePayload): void => {
-    templatesApi.templatesPost(templatePayload).then((response) => {
+const addTemplate = (templateToSave: TemplateToSave): void => {
+    templatesApi.templatesPost(templateToSave).then((response) => {
         console.log('API called successfully.');
-        console.log(response.data);
+        console.log(response.data.data);
     }).catch((error) => {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
     });
 };
 
-addTemplate(templatePayload)
+addTemplate(templateToSave)

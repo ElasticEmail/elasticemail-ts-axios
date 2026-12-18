@@ -17,7 +17,7 @@ Put the below code to your file.
 Import classes and interfaces you want to use:
 
 ```javascript
-import { Configuration, CampaignsApi, type Campaign } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, CampaignsApi, type CampaignToSave } from '@elasticemail/elasticemail-client-ts-axios';
 ```
 
 Read your API key from the `ELASTICEMAIL_API_KEY` environment variable, stop with a clear message if it isn't set, and create config with it (remember to check a required access level):
@@ -42,7 +42,7 @@ const campaignsApi = new CampaignsApi(config);
 
 Specify name of the campaign you want to update.
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/campaignsByNamePut
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/campaigns/update-campaign
 
 
 ```javascript
@@ -59,8 +59,8 @@ Send will be triggered immediately or postponed, depending on given options.
 Because we define `Status` as `Draft`, so in this case it will be postponed and campaign will be added to drafts.
 
 ```javascript
-const updatedCampaign: Campaign = {
-    Name: 'Updated example campaign',
+const updatedCampaign: CampaignToSave = {
+    Name: 'Example', // the same as campaignName: API v5 doesn't rename a campaign
     Recipients: {
       ListNames: ["my list name"],
     },
@@ -71,19 +71,19 @@ const updatedCampaign: Campaign = {
       Subject: 'Updated campaign'
     }],
     Status: "Draft"
-}; // interface Campaign from '@elasticemail/elasticemail-client-ts-axios'
+}; // interface CampaignToSave from '@elasticemail/elasticemail-client-ts-axios'
 ```
 
-Create a function calling `campaignsByNamePut` method from the API to update campaign details. You may include console logs called when response comes back.
-In case of error it will display error details, otherwise it will display a success message and chosen details about newly created campaign.
+Create a function calling `campaignsByCampaignnamePut` method from the API to update campaign details. You may include console logs called when response comes back.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display a success message and chosen details about newly created campaign.
 
 ```javascript
-const updateCampaign = (campaignName: string, updatedCampaign: Campaign): void => {
-  campaignsApi.campaignsByNamePut(campaignName, updatedCampaign).then((response) => {
+const updateCampaign = (campaignName: string, updatedCampaign: CampaignToSave): void => {
+  campaignsApi.campaignsByCampaignnamePut(campaignName, updatedCampaign).then((response) => {
       console.log('API called successfully.');
-      console.log(response.data);
+      console.log(response.data.data);
   }).catch((error) => {
-      console.error(error);
+      console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
   });
 };
 ```
@@ -99,7 +99,7 @@ updateCampaign(campaignName, updatedCampaign)
 
 ```javascript
 /* Initialization */
-import { Configuration, CampaignsApi, type Campaign } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, CampaignsApi, type CampaignToSave } from '@elasticemail/elasticemail-client-ts-axios';
 
 /* Read your API key from the ELASTICEMAIL_API_KEY environment variable */
 
@@ -116,8 +116,8 @@ const config = new Configuration({
 const campaignsApi = new CampaignsApi(config);
 
 const campaignName = 'Example'; // string
-const updatedCampaign: Campaign = {
-    Name: 'Updated example campaign',
+const updatedCampaign: CampaignToSave = {
+    Name: 'Example', // the same as campaignName: API v5 doesn't rename a campaign
     Recipients: {
       ListNames: ["my list name"],
     },
@@ -128,14 +128,14 @@ const updatedCampaign: Campaign = {
       Subject: 'Updated campaign'
     }],
     Status: "Draft"
-}; // interface Campaign from '@elasticemail/elasticemail-client-ts-axios'
+}; // interface CampaignToSave from '@elasticemail/elasticemail-client-ts-axios'
 
-const updateCampaign = (campaignName: string, updatedCampaign: Campaign): void => {
-  campaignsApi.campaignsByNamePut(campaignName, updatedCampaign).then((response) => {
+const updateCampaign = (campaignName: string, updatedCampaign: CampaignToSave): void => {
+  campaignsApi.campaignsByCampaignnamePut(campaignName, updatedCampaign).then((response) => {
       console.log('API called successfully.');
-      console.log(response.data);
+      console.log(response.data.data);
   }).catch((error) => {
-      console.error(error);
+      console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
   });
 };
 

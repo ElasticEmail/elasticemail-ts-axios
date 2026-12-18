@@ -18,7 +18,7 @@ Import `randomUUID`, used to create an idempotency key, and the classes and inte
 
 ```javascript
 import { randomUUID } from 'node:crypto';
-import { Configuration, EmailsApi, type EmailMessageData } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, EmailsApi, type BulkEmail } from '@elasticemail/elasticemail-client-ts-axios';
 ```
 
 Read your API key from the `ELASTICEMAIL_API_KEY` environment variable, stop with a clear message if it isn't set, and create config with it (remember to check a required access level):
@@ -49,23 +49,23 @@ Specify email details:
     - from email – it needs to be your validated email address
     - email subject
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/emailsPost
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/emails/send-bulk-email
 
 
 ```javascript
-const emailMessageData: EmailMessageData = {
+const bulkEmail: BulkEmail = {
     Recipients: [
       { 
         Email: "example@address.com",
-        Fields: {
-          name: "Name"
-        }
+        Fields: [
+          { Name: "name", Value: "Name" }
+        ]
       }
     ],
     Content: {
       Body: [
         {
-          ContentType: "HTML",
+          ContentType: "Html",
           Charset: "utf-8",
           Content: "<strong>Hi {name}!<strong>"
         },
@@ -78,7 +78,7 @@ const emailMessageData: EmailMessageData = {
       From: "myemail@address.com",
       Subject: "Example bulk email"
     }
-}; // interface EmailMessageData from '@elasticemail/elasticemail-client-ts-axios'
+}; // interface BulkEmail from '@elasticemail/elasticemail-client-ts-axios'
 ```
 
 Create an idempotency key for this send. If the request times out, retry it with the same message and the same key, and the email won't be delivered twice.
@@ -88,15 +88,15 @@ const idempotencyKey = randomUUID();
 ```
 
 Create a function calling `emailsPost` method from the API to send bulk emails. You may include console logs called when response comes back.
-In case of error it will display error details, otherwise it will display the `TransactionID` and the idempotency key.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display the `TransactionID` and the idempotency key.
 
 ```javascript
-const sendBulkEmails = (emailMessageData: EmailMessageData, idempotencyKey: string): void => {
-  emailsApi.emailsPost(emailMessageData, idempotencyKey).then((response) => {
+const sendBulkEmails = (bulkEmail: BulkEmail, idempotencyKey: string): void => {
+  emailsApi.emailsPost(bulkEmail, idempotencyKey).then((response) => {
       console.log('API called successfully.');
-      console.log(`TransactionID: ${response.data.TransactionID}, Idempotency-Key: ${idempotencyKey}`);
+      console.log(`TransactionID: ${response.data.data.TransactionId}, Idempotency-Key: ${idempotencyKey}`);
   }).catch((error) => {
-      console.error(error);
+      console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
   });
 };
 ```
@@ -104,7 +104,7 @@ const sendBulkEmails = (emailMessageData: EmailMessageData, idempotencyKey: stri
 And finally, call `sendBulkEmails` function with proper arguments: 
 
 ```javascript
-sendBulkEmails(emailMessageData, idempotencyKey);
+sendBulkEmails(bulkEmail, idempotencyKey);
 ```
 
 
@@ -113,7 +113,7 @@ sendBulkEmails(emailMessageData, idempotencyKey);
 ```javascript
 /* Initialization */
 import { randomUUID } from 'node:crypto';
-import { Configuration, EmailsApi, type EmailMessageData } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, EmailsApi, type BulkEmail } from '@elasticemail/elasticemail-client-ts-axios';
 
 /* Read your API key from the ELASTICEMAIL_API_KEY environment variable */
 
@@ -129,19 +129,19 @@ const config = new Configuration({
 
 const emailsApi = new EmailsApi(config);
 
-const emailMessageData: EmailMessageData = {
+const bulkEmail: BulkEmail = {
     Recipients: [
       { 
         Email: "example@address.com",
-        Fields: {
-          name: "Name"
-        }
+        Fields: [
+          { Name: "name", Value: "Name" }
+        ]
       }
     ],
     Content: {
       Body: [
         {
-          ContentType: "HTML",
+          ContentType: "Html",
           Charset: "utf-8",
           Content: "<strong>Hi {name}!<strong>"
         },
@@ -154,20 +154,20 @@ const emailMessageData: EmailMessageData = {
       From: "myemail@address.com",
       Subject: "Example bulk email"
     }
-  }; // interface EmailMessageData from '@elasticemail/elasticemail-client-ts-axios'
+  }; // interface BulkEmail from '@elasticemail/elasticemail-client-ts-axios'
 
-const sendBulkEmails = (emailMessageData: EmailMessageData, idempotencyKey: string): void => {
-  emailsApi.emailsPost(emailMessageData, idempotencyKey).then((response) => {
+const sendBulkEmails = (bulkEmail: BulkEmail, idempotencyKey: string): void => {
+  emailsApi.emailsPost(bulkEmail, idempotencyKey).then((response) => {
       console.log('API called successfully.');
-      console.log(`TransactionID: ${response.data.TransactionID}, Idempotency-Key: ${idempotencyKey}`);
+      console.log(`TransactionID: ${response.data.data.TransactionId}, Idempotency-Key: ${idempotencyKey}`);
   }).catch((error) => {
-      console.error(error);
+      console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
   });
 };
 
 const idempotencyKey = randomUUID();
 
-sendBulkEmails(emailMessageData, idempotencyKey)
+sendBulkEmails(bulkEmail, idempotencyKey)
 ```
 
 ## Run the code

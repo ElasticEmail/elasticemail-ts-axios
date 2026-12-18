@@ -17,7 +17,7 @@ Put the below code to your file.
 Import classes and interfaces you want to use:
 
 ```javascript
-import { Configuration, ContactsApi, type EmailsPayload } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, ContactsApi, type ContactSelectionByEmails } from '@elasticemail/elasticemail-client-ts-axios';
 ```
 
 Read your API key from the `ELASTICEMAIL_API_KEY` environment variable, stop with a clear message if it isn't set, and create config with it (remember to check a required access level):
@@ -42,24 +42,24 @@ const contactsApi = new ContactsApi(config);
 
 Specify the email addresses of the contacts to delete. To delete a single contact, see [deleteContact](deleteContact.md).
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/contactsDeletePost
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/contacts/delete-contacts
 
 ```javascript
-const emailsPayload: EmailsPayload = {
+const contactSelection: ContactSelectionByEmails = {
     Emails: ['example@address.com', 'example2@address.com']
-}; // provide either Rule or a list of Emails, not both
+}; // to delete contacts matching a rule use contactsDeleteByRulePost
 ```
 
 Create a function calling `contactsDeletePost` method from the API to remove the contacts. You may include console logs called when response comes back.
-In case of error it will display error details, otherwise it will display a success message.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display a success message.
 
 ```javascript
-const deleteContacts = (emailsPayload: EmailsPayload): void => {
-    contactsApi.contactsDeletePost(emailsPayload).then((response) => {
+const deleteContacts = (contactSelection: ContactSelectionByEmails): void => {
+    contactsApi.contactsDeletePost(contactSelection).then((response) => {
         console.log('API called successfully.');
         console.log('Contacts deleted.');
     }).catch((error) => {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
     });
 };
 ```
@@ -67,7 +67,7 @@ const deleteContacts = (emailsPayload: EmailsPayload): void => {
 And finally, call `deleteContacts` function with proper arguments: 
 
 ```javascript
-deleteContacts(emailsPayload);
+deleteContacts(contactSelection);
 ```
 
 
@@ -75,7 +75,7 @@ deleteContacts(emailsPayload);
 
 ```javascript
 /* Initialization */
-import { Configuration, ContactsApi, type EmailsPayload } from '@elasticemail/elasticemail-client-ts-axios';
+import { Configuration, ContactsApi, type ContactSelectionByEmails } from '@elasticemail/elasticemail-client-ts-axios';
 
 /* Read your API key from the ELASTICEMAIL_API_KEY environment variable */
 
@@ -91,20 +91,20 @@ const config = new Configuration({
 
 const contactsApi = new ContactsApi(config);
 
-const emailsPayload: EmailsPayload = {
+const contactSelection: ContactSelectionByEmails = {
     Emails: ['example@address.com', 'example2@address.com']
-}; // provide either Rule or a list of Emails, not both
+}; // to delete contacts matching a rule use contactsDeleteByRulePost
 
-const deleteContacts = (emailsPayload: EmailsPayload): void => {
-    contactsApi.contactsDeletePost(emailsPayload).then((response) => {
+const deleteContacts = (contactSelection: ContactSelectionByEmails): void => {
+    contactsApi.contactsDeletePost(contactSelection).then((response) => {
         console.log('API called successfully.');
         console.log('Contacts deleted.');
     }).catch((error) => {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.response?.status}: ${error.response?.data?.code}`);
     });
 };
 
-deleteContacts(emailsPayload);
+deleteContacts(contactSelection);
 ```
 
 ## Run the code
